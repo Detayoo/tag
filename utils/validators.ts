@@ -1,0 +1,27 @@
+import { string, z } from "zod";
+
+export const loginSchema = z.object({
+  email: string().nonempty({ message: "Email is required" }),
+  password: string().min(6).nonempty({ message: "Password is required" }),
+});
+
+export const forgotPasswordSchema = z.object({
+  email: string().nonempty({ message: "Email is required" }),
+});
+
+export const resetPasswordSchema = z
+  .object({
+    code: string().nonempty({ message: "code is required" }).length(6, {
+      message: "Code must be 6 digits",
+    }),
+    password: string()
+      .nonempty({ message: "Password is required" })
+      .min(6, "Password must not be less than 6 characters"),
+    confirm_password: z
+      .string()
+      .nonempty({ message: "Confirm password is required" }),
+  })
+  .refine((data) => data.password === data.confirm_password, {
+    path: ["confirm_password"],
+    message: "Passwords do not match",
+  });
