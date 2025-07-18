@@ -3,12 +3,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { ModalContainer } from "@/components";
 import { extractError, inviteSchema, toastMessage } from "@/utils";
-import { TextField } from "@/components/TextField";
-import { Button } from "@/components/Button";
+import { TextField, SelectField, Button, ModalContainer } from "@/components";
 import { createInviteFn, getAllSectorsFn } from "@/services";
-import { SelectField } from "@/components/SelectField";
 import { SelectItem } from "@/components/ui/select";
 
 export const InviteModal = ({
@@ -23,7 +20,6 @@ export const InviteModal = ({
     formState: { errors, isValid },
     watch,
     handleSubmit,
-    setValue,
     control,
   } = useForm({
     resolver: zodResolver(inviteSchema),
@@ -70,9 +66,7 @@ export const InviteModal = ({
         <div className="flex justify-between items-center pb-5 border-b border-b-[#ccc]">
           <div className="flex flex-col gap-y-1">
             <p className="text-lg font-[600]">Invite User</p>
-            <p className="text-sm">
-              Invite a new user to the platform.
-            </p>
+            <p className="text-sm">Invite a new user to the platform.</p>
           </div>
           <Image
             src="/icons/close-modal.svg"
