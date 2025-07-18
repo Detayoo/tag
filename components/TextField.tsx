@@ -34,6 +34,7 @@ type TextProps = InputHTMLAttributes<HTMLInputElement> & {
   isRequired?: boolean;
   isOptional?: boolean;
   hideLabel?: boolean;
+  inputClassName?: string;
 };
 
 type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
@@ -60,6 +61,7 @@ const TextField = ({
   isRequired,
   isOptional,
   hideLabel,
+  inputClassName,
   ...rest
 }: TextProps) => (
   <TooltipProvider>
@@ -87,7 +89,9 @@ const TextField = ({
         )}
       </div>
       <div
-        className={`rounded-[5px] border pr-4 flex justify-between items-center bg-white ${
+        className={`rounded-[5px] border pr-4 flex justify-between items-center ${
+          disabled ? "bg-disabled-bg" : "bg-white"
+        } ${
           error ? "border-red-500" : "border-border"
         }`}
       >
@@ -97,7 +101,7 @@ const TextField = ({
           disabled={disabled}
           onChange={onChange}
           {...rest}
-          className={`w-full h-12 py-1 text-[14px] placeholder:text-[#00042D26] caret-default-black placeholder:text-sm flex-1`}
+          className={`w-full h-12 py-1 text-[14px] placeholder:text-[#00042D26] caret-default-black placeholder:text-sm flex-1 ${inputClassName}`}
         />
         {!!src && (
           <div className="relative h-7 w-7">

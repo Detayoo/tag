@@ -26,10 +26,29 @@ export const resetPasswordSchema = z
     message: "Passwords do not match",
   });
 
-  export const inviteSchema = z.object({
-    email: string().nonempty({ message: "Email is required" }),
-    role: string().nonempty({ message: "Role is required" }),
+export const inviteSchema = z
+  .object({
+    email: string().email({ message: "Invalid email address" }).nonempty({
+      message: "Email is required",
+    }),
+    role: string().optional(),
     firstName: string().nonempty({ message: "First name is required" }),
     lastName: string().nonempty({ message: "Last name is required" }),
-    sectorId: string().nonempty({ message: "Sector is required" }),
-  });
+    sectorId: string().optional(),
+  })
+  .refine(
+    (data) =>
+      data.role?.trim() !== "opra" ? !!data.sectorId?.trim() : true,
+    {
+      path: ["sectorId"],
+      message: "Sector is required when role is provided",
+    }
+  );
+
+export const acceptInviteSchema = z.object({
+  email: string().nonempty({ message: "Email is required" }),
+  firstName: string().nonempty({ message: "First name is required" }),
+  lastName: string().nonempty({ message: "Last name is required" }),
+  password: string().min(8).nonempty({ message: "Password is required" }),
+  role: string().nonempty({ message: "Role is required" }),
+});

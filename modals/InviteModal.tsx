@@ -135,6 +135,7 @@ export const InviteModal = ({
             control={control}
             render={({ field }) => (
               <SelectField
+                disabled
                 label="Sector"
                 error={errors?.sectorId?.message as string}
                 placeholder="Select sector"

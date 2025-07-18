@@ -23,7 +23,7 @@ export const getInvitesFn = ({
 };
 
 export const acceptInviteFn = (payload: AcceptInvite) => {
-  return postData<BareResponse>("/invite/accept", payload);
+  return postData<BareResponse>("/invite/create-account", payload);
 };
 
 export const createInviteFn = (payload: CreateInviteType) => {
@@ -35,7 +35,11 @@ export const deleteInviteFn = (reference: string) => {
 };
 
 export const getSingleInviteFn = (reference: string) => {
-  return getData<SingleInvite>(`/invite/single?reference=${reference}`);
+  return getData<SingleInvite>(
+    `/invite/single?reference=${reference}`,
+    null,
+    false
+  );
 };
 
 export const getAllSectorsFn = () => {
