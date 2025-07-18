@@ -30,8 +30,8 @@ export const createInviteFn = (payload: CreateInviteType) => {
   return postData<BareResponse>("/invite", payload);
 };
 
-export const deleteInviteFn = (id: string) => {
-  return deleteData<BareResponse>("/invite", { id });
+export const deleteInviteFn = (reference: string) => {
+  return deleteData<BareResponse>("/invite", { reference });
 };
 
 export const getSingleInviteFn = (reference: string) => {

@@ -8,18 +8,20 @@ export type CreateInviteType = {
   sectorId?: string;
 };
 
+export type Invite = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  createdAt: string;
+  reference: string;
+  roleAssigned: string;
+};
+
 export type Invites = {
   status: true;
   data: PaginationType & {
-    invites: Array<{
-      id: string;
-      firstName: string;
-      lastName: string;
-      email: string;
-      createdAt: string;
-      reference: string;
-      roleAssigned: string;
-    }>;
+    invites: Invite[];
   };
 };
 

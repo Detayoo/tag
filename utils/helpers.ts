@@ -46,3 +46,9 @@ export const formatDate = (date: string) => {
   if (!date) return "N/A";
   return format(new Date(date), "dd MMM yyyy | p");
 };
+
+export const handleScrollToTop = (div: any) => {
+  if (div.current) {
+    div.current.scrollTo({ top: 0, behavior: "smooth" });
+  }
+};
