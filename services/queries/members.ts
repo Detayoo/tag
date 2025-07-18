@@ -1,5 +1,5 @@
 import { BareResponse, ManageMember, Members } from "@/types";
-import { getData, patchData, postData } from "@/services";
+import { getData, patchData } from "@/services";
 
 export const getMembersFn = ({
   page,

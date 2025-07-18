@@ -17,6 +17,16 @@ export const ConfirmActionModal = ({
 }) => {
   if (!actionType) return null;
 
+  const attachLabelClass = () => {
+    if (
+      actionType.toLowerCase().includes("suspend") ||
+      actionType.toLowerCase().includes("delete")
+    ) {
+      return "!bg-error-text";
+    }
+    return "!bg-primary";
+  };
+
   return (
     <ModalContainer showModal={showModal} closeModal={closeModal}>
       <div
@@ -43,7 +53,7 @@ export const ConfirmActionModal = ({
             <Button
               type="button"
               title="Yes, I'm sure"
-              className="!bg-error-text text-white"
+              className={`${attachLabelClass()} text-white`}
               onClick={onConfirm}
               loading={isLoading}
               disabled={isLoading}
