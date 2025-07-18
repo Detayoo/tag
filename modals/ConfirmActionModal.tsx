@@ -20,6 +20,7 @@ export const ConfirmActionModal = ({
   const attachLabelClass = () => {
     if (
       actionType.toLowerCase().includes("suspend") ||
+      actionType.toLowerCase().includes("cancel") ||
       actionType.toLowerCase().includes("delete")
     ) {
       return "!bg-error-text";

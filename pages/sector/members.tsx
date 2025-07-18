@@ -1,19 +1,11 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import Image from "next/image";
 
-import { useAuth } from "@/contexts";
-import {
-  deleteInviteFn,
-  getInvitesFn,
-  getMembersFn,
-  manageMemberFn,
-} from "@/services";
+import { getMembersFn, manageMemberFn } from "@/services";
 import { ListLoader } from "@/components/Loader";
 import { EmptyList, FetchError, Pagination } from "@/components";
 import { extractError, formatDate, toastMessage } from "@/utils";
-import { useCopyToClipboard } from "@/hooks";
 import { ConfirmActionModal } from "@/modals";
 import { Member } from "@/types";
 import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
@@ -22,11 +14,9 @@ import DashboardLayout from "@/layout/DashboardLayout";
 const MembersPage = () => {
   const router = useRouter();
   const PARAMS = router.query;
-  const { user } = useAuth();
   const [perPage, setPerPage] = useState(5);
   const [itemOffset, setItemOffset] = useState(0);
   const [showConfirmActionModal, setShowConfirmActionModal] = useState(false);
-  const [showActionsModal, setShowActionsModal] = useState(false);
   const [selectedMember, setSelectedMember] = useState<Member | null>(null);
   const [currentPage, setCurrentPage] = useState(() =>
     PARAMS?.page ? +PARAMS?.page : 1
@@ -196,14 +186,6 @@ const MembersPage = () => {
           onConfirm={handleSuspendMember}
           isLoading={isPending}
         />
-
-        {showActionsModal && (
-          <button
-            type="button"
-            onClick={() => setShowActionsModal(false)}
-            className="fixed h-screen w-full bg-black/50 fast_animation z-[99] top-0 left-0"
-          />
-        )}
       </div>
     </DashboardLayout>
   );

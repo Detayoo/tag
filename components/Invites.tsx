@@ -3,7 +3,6 @@ import { useRouter } from "next/router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 
-import { useAuth } from "@/contexts";
 import { deleteInviteFn, getInvitesFn } from "@/services";
 import { ListLoader } from "./Loader";
 import { EmptyList, FetchError } from "./Errors";
@@ -16,11 +15,9 @@ import { Invite } from "@/types";
 export const Invites = () => {
   const router = useRouter();
   const PARAMS = router.query;
-  const { user } = useAuth();
   const [perPage, setPerPage] = useState(5);
   const [itemOffset, setItemOffset] = useState(0);
   const [showConfirmActionModal, setShowConfirmActionModal] = useState(false);
-  const [showActionsModal, setShowActionsModal] = useState(false);
   const [selectedInvite, setSelectedInvite] = useState<Invite | null>(null);
   const [currentPage, setCurrentPage] = useState(() =>
     PARAMS?.page ? +PARAMS?.page : 1
@@ -38,8 +35,6 @@ export const Invites = () => {
 
   const invites = data?.data?.invites;
   const totalRecords = data?.data?.totalRecords ?? 0;
-
-  console.log(user);
 
   useEffect(() => {
     if (!PARAMS?.page) return;
@@ -185,14 +180,6 @@ export const Invites = () => {
         onConfirm={handleCancelInvite}
         isLoading={isPending}
       />
-
-      {showActionsModal && (
-        <button
-          type="button"
-          onClick={() => setShowActionsModal(false)}
-          className="fixed h-screen w-full bg-black/50 fast_animation z-[99] top-0 left-0"
-        />
-      )}
     </div>
   );
 };
