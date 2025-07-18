@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import Image from "next/image";
 
 import { useAuth } from "@/contexts";
 import { getInvitesFn, manageMemberFn } from "@/services";
@@ -9,6 +10,7 @@ import { ListLoader } from "./Loader";
 import { EmptyList, FetchError } from "./Errors";
 import { Pagination } from "./Pagination";
 import { extractError, formatDate, toastMessage } from "@/utils";
+import { useCopyToClipboard } from "@/hooks";
 
 export const Invites = () => {
   const router = useRouter();
@@ -20,7 +22,7 @@ export const Invites = () => {
   const [currentPage, setCurrentPage] = useState(() =>
     PARAMS?.page ? +PARAMS?.page : 1
   );
-
+  const copy = useCopyToClipboard();
   const { data, isFetching, isError, refetch } = useQuery({
     queryKey: ["invites", currentPage, perPage],
     queryFn: () =>
@@ -111,7 +113,20 @@ export const Invites = () => {
 
         <p className="w-[20%] pl-2 text-[12px]">{invite?.email}</p>
         <p className="w-[10%] pl-2 text-[12px]">{invite?.roleAssigned}</p>
-        <p className="w-[20%] pl-2 text-[12px]">{invite?.reference}</p>
+        <div className="w-[20%] pl-2 text-[12px] flex items-center gap-x-2 ">
+          <p>{invite?.reference}</p>
+          <Image
+            onClick={() => {
+              copy(invite?.reference);
+              toastMessage("success", "Reference copied to clipboard");
+            }}
+            src="/icons/copy.svg"
+            alt="copy"
+            width={16}
+            height={16}
+            className="cursor-pointer"
+          />
+        </div>
       </div>
     ));
   };

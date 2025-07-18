@@ -21,7 +21,11 @@ const Team = () => {
   return (
     <DashboardLayout title="Team">
       <div className="flex justify-end">
-        <Button title="Invite" onClick={() => setShowModal(true)} />
+        <Button
+          title="Invite"
+          onClick={() => setShowModal(true)}
+          className="!w-fit px-5 h-10 text-white"
+        />
       </div>
       <Invites />
       <InviteModal
