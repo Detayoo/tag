@@ -25,3 +25,11 @@ export const resetPasswordSchema = z
     path: ["confirm_password"],
     message: "Passwords do not match",
   });
+
+  export const inviteSchema = z.object({
+    email: string().nonempty({ message: "Email is required" }),
+    role: string().nonempty({ message: "Role is required" }),
+    firstName: string().nonempty({ message: "First name is required" }),
+    lastName: string().nonempty({ message: "Last name is required" }),
+    sectorId: string().nonempty({ message: "Sector is required" }),
+  });

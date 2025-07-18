@@ -1,6 +1,7 @@
 import { config } from "@/config";
 import { AxiosError } from "axios";
 import CryptoJS from "crypto-js";
+import { format } from "date-fns";
 import { toast } from "sonner";
 
 export const hashedValue: string = config?.HASH_KEY || "";
@@ -39,4 +40,9 @@ export const extractError = (error: unknown) => {
 
 export const handleNoAlphabetInput = (e: any) => {
   e.target.value = e.target.value.replace(/[^0-9]/g, "");
+};
+
+export const formatDate = (date: string) => {
+  if (!date) return "N/A";
+  return format(new Date(date), "dd MMM yyyy | p");
 };
