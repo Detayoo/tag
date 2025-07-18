@@ -24,9 +24,5 @@ export const resetPasswordFn = ({
   email: string;
   password: string;
 }) => {
-  return postData<LoginResponse>(
-    "/reset-password",
-    { email, password, otp },
-    false
-  );
+  return postData("/reset-password", { email, password, otp }, false);
 };

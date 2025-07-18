@@ -1,5 +1,7 @@
 import { useAuth } from "@/contexts/AuthContext";
 import DashboardLayout from "@/layout/DashboardLayout";
+import { getStatusFn } from "@/services/queries/sectors";
+import { useQueries } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -7,7 +9,17 @@ import React from "react";
 const dashboard = () => {
   const { user } = useAuth();
 
-  console.log(user);
+  const [sectorList] = useQueries({
+    queries: [
+      {
+        queryKey: ["sectors"],
+        queryFn: () => getStatusFn(),
+      },
+    ],
+  });
+
+  console.log(sectorList?.data);
+
   return (
     <DashboardLayout title="Home">
       <div>
