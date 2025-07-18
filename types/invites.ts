@@ -4,7 +4,7 @@ export type CreateInviteType = {
   firstName: string;
   lastName: string;
   email: string;
-  role?: "sector_controller";
+  role?: string;
   sectorId?: string;
 };
 
@@ -38,4 +38,11 @@ export type SingleInvite = {
 export type AcceptInvite = {
   reference: string;
   password: string;
+};
+
+export type SectorsType = {
+  data: {
+    id: string;
+    name: string;
+  }[];
 };

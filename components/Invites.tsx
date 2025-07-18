@@ -1,42 +1,38 @@
-import { EmptyList, FetchError } from "@/components/Errors";
-
-import { getTeamFn } from "@/services/queries/team";
-import { AdminTeamApiResponse } from "@/types/team";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { ListLoader } from "./Loader";
-import { extractError, formatDate, toastMessage } from "@/utils";
-import { Pagination } from "./Pagination";
+import { useRouter } from "next/router";
 import { toast } from "sonner";
+import { useMutation, useQuery } from "@tanstack/react-query";
+
 import { useAuth } from "@/contexts";
-import { ManageTeamFn } from "@/services";
+import { getInvitesFn, manageMemberFn } from "@/services";
+import { ListLoader } from "./Loader";
+import { EmptyList, FetchError } from "./Errors";
+import { Pagination } from "./Pagination";
+import { extractError, formatDate, toastMessage } from "@/utils";
 
 export const Invites = () => {
-  const PARAMS = useRouter().query;
+  const router = useRouter();
+  const PARAMS = router.query;
   const { user } = useAuth();
-  const [perPage, setPerPage] = useState(50);
+  const [perPage, setPerPage] = useState(5);
   const [itemOffset, setItemOffset] = useState(0);
   const [managingId, setManagingId] = useState(null);
   const [currentPage, setCurrentPage] = useState(() =>
     PARAMS?.page ? +PARAMS?.page : 1
   );
 
-  const { data, isFetching, isError, refetch } = useQuery<
-    AdminTeamApiResponse,
-    Error
-  >({
-    queryKey: ["adminTeams", currentPage, perPage],
+  const { data, isFetching, isError, refetch } = useQuery({
+    queryKey: ["invites", currentPage, perPage],
     queryFn: () =>
-      getTeamFn({
+      getInvitesFn({
         page: currentPage,
         size: perPage,
       }),
     enabled: !!currentPage,
   });
 
-  const teamData = data?.data?.rows || [];
-  const totalRecords = data?.data?.count ?? 0;
+  const invites = data?.data?.invites || [];
+  const totalRecords = data?.data?.totalRecords ?? 0;
 
   console.log(user);
 
@@ -50,13 +46,20 @@ export const Invites = () => {
   }, [PARAMS?.page]);
 
   const handlePageClick = ({ selected }: { selected: number }) => {
-    const newOffset = (selected * perPage) % totalRecords;
+    if (!data?.data) return;
+    const newOffset = (selected * perPage) % data?.data?.totalRecords;
     setItemOffset(newOffset);
     setCurrentPage(selected + 1);
+    const query = { page: selected + 1 };
+
+    router.push({
+      pathname: "/invites",
+      query,
+    });
   };
 
   const { mutateAsync } = useMutation({
-    mutationFn: ManageTeamFn,
+    mutationFn: manageMemberFn,
     onSuccess: (data) => {
       toast.success(data.message);
       setManagingId(null);
@@ -78,7 +81,7 @@ export const Invites = () => {
     } catch (err) {}
   };
 
-  const showTransactionTable = () => {
+  const renderTable = () => {
     if (isFetching) {
       return <ListLoader message="Loading please wait..." />;
     }
@@ -87,7 +90,7 @@ export const Invites = () => {
         <FetchError message="Error fetching teams" refetch={() => refetch()} />
       );
     }
-    if (teamData?.length == 0) {
+    if (invites?.length == 0) {
       return (
         <EmptyList
           message1="No teams  to display"
@@ -95,54 +98,20 @@ export const Invites = () => {
         />
       );
     }
-    return teamData?.map((team) => (
+    return invites?.map((invite) => (
       <div
-        key={team?.id}
+        key={invite?.id}
         className="py-[14px] border-b border-b-[#00042D0D] px-4 font-onest-medium text-[13px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%]"
       >
-        <p className="w-[20%] pl-2">{formatDate(team?.createdAt)}</p>
-        <p className="w-[30%] capitalize pl-2">
-          {team?.firstName}
-          {"  "} {team?.lastName}
+        <p className="w-[20%] pl-2">{formatDate(invite?.createdAt)}</p>
+        <p className="w-[20%] capitalize pl-2">
+          {invite?.firstName}
+          {"  "} {invite?.lastName}
         </p>
 
-        <div className="w-[30%] pl-2 text-[12px]">{team?.email}</div>
-        <p className="w-[10%] pl-2 capitalize">
-          <span
-            className={`${
-              team?.isSuspended ? "text-red-600 " : "text-green-600"
-            }`}
-          >
-            {team?.isSuspended ? "inactive" : "active"}
-          </span>
-        </p>
-        <p className="w-[10%] pl-2 ">
-          <div>
-            {team?.id === user?.id ? (
-              "_"
-            ) : (
-              <div>
-                {team?.isSuspended ? (
-                  <button
-                    onClick={() => handleManaging(team, "ENABLED")}
-                    className="underline cursor-pointer text-green-600"
-                  >
-                    {managingId === team.id ? "Enabling..." : "Enable Admin"}
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => handleManaging(team, "SUSPENDED")}
-                    className="underline cursor-pointer text-red-600"
-                  >
-                    {managingId === team.id
-                      ? "Suspending..."
-                      : "Suspend Admin "}
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-        </p>
+        <p className="w-[20%] pl-2 text-[12px]">{invite?.email}</p>
+        <p className="w-[10%] pl-2 text-[12px]">{invite?.roleAssigned}</p>
+        <p className="w-[20%] pl-2 text-[12px]">{invite?.reference}</p>
       </div>
     ));
   };
@@ -151,25 +120,33 @@ export const Invites = () => {
       <div className={`mt-2 w-full overflow-x-auto`}>
         <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%] uppercase">
           <p className="w-[20%] pl-2">date created</p>
-          <p className="w-[30%] pl-2"> name</p>
-          <p className="w-[30%] pl-2">email</p>
-          <p className="w-[10%] pl-2">status</p>
-          <p className="w-[10%] pl-2">action</p>
+          <p className="w-[20%] pl-2">name</p>
+          <p className="w-[20%] pl-2">email</p>
+          <p className="w-[10%] pl-2">role assigned</p>
+          <p className="w-[20%] pl-2">reference</p>
         </div>
-        <div className="">{showTransactionTable()}</div>
+        <div className="">{renderTable()}</div>
       </div>
       <div className="px-4">
         <Pagination
           isFetching={isFetching}
           itemOffset={itemOffset}
-          currentItems={teamData}
+          currentItems={invites ?? []}
           currentPage={currentPage - 1}
           perPage={perPage}
           pageCount={totalRecords ? Math.ceil(totalRecords / perPage) : 1}
-          totalRecords={totalRecords}
+          totalRecords={totalRecords ?? 0}
           handlePageClick={handlePageClick}
-          handlePerPage={(e) => {
+          handlePerPage={(e: any) => {
+            const query: any = { page: 1 };
+            if (PARAMS?.status) query.status = PARAMS?.status;
+            if (PARAMS?.isActive) query.isActive = PARAMS?.isActive;
             setPerPage(e.target.value);
+            setCurrentPage(1);
+            router.push({
+              pathname: "/invites",
+              query,
+            });
           }}
         />
       </div>

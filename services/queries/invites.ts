@@ -5,6 +5,7 @@ import {
   Invites,
   BareResponse,
   SingleInvite,
+  SectorsType,
 } from "@/types";
 
 export const getInvitesFn = ({
@@ -35,4 +36,8 @@ export const deleteInviteFn = (id: string) => {
 
 export const getSingleInviteFn = (reference: string) => {
   return getData<SingleInvite>(`/invite/single?reference=${reference}`);
+};
+
+export const getAllSectorsFn = () => {
+  return getData<SectorsType>("/sector");
 };
