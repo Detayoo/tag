@@ -1,8 +1,11 @@
+export * from "./api";
+export * from "./queries";
+
 import { authenticatedApi, baseApi } from "./api";
 // Uncomment the next line if you want automatic toast notifications here
 // import { toast } from "sonner";
 
-export * from "./api";
+// export * from "./api";
 // export * from "./queries";
 
 // export const getData = async <T = any>(

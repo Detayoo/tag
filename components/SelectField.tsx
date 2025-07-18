@@ -43,7 +43,7 @@ export const SelectField = ({
       <Select onValueChange={onChange} value={value}>
         <SelectTrigger
           className={`w-full bg-white min-h-12 rounded-[5px] border ${
-            error ? "border-red-500" : "border-transparent"
+            error ? "border-red-500" : "border-border"
           }`}
         >
           <SelectValue placeholder={placeholder} />
