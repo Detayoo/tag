@@ -9,3 +9,8 @@ export type PaginationType = {
   totalRecords: number;
   totalPages: number;
 };
+
+export type BareResponse = {
+  status: boolean;
+  message: string;
+};

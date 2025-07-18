@@ -24,5 +24,5 @@ export type Members = {
 
 export type ManageMember = {
   userId: string;
-  status: "SUSPENDED";
+  status: "SUSPENDED" | "ENABLED";
 };
