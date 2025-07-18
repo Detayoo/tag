@@ -49,7 +49,7 @@ export const LoginForm = () => {
       if (data?.data?.user?.role === "opra") {
         Router.push("/dashboard");
       } else if (data?.data?.user?.role === "sector") {
-        Router.push("/sector");
+        Router.push("/sector/members");
       }
 
       // if (data?.data?.user?.role !== "admin") {

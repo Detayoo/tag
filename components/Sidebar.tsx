@@ -1,13 +1,17 @@
 import Image from "next/image";
 import React from "react";
 import { usePathname } from "next/navigation";
-import { SIDEBAR_ROUTES } from "@/utils/routes";
+import { OPRA_ROUTES, MERCHANT_ROUTES } from "@/utils/routes";
 import Link from "next/link";
+import { useAuth } from "@/contexts";
 
 // import { SIDEBAR_ROUTES } from "@/utils";
 
 export const Sidebar = () => {
   const pathname = usePathname();
+  const {user} = useAuth()
+
+  const SIDEBAR_ROUTES =  user?.role?.toLowerCase() === 'opra' ? OPRA_ROUTES : MERCHANT_ROUTES
 
   const activeLink = (link: string) => {
     if (pathname?.startsWith(link)) {

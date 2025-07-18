@@ -6,6 +6,7 @@ import { Invites, Button } from "@/components";
 import { createInviteFn } from "@/services";
 import { toastMessage } from "@/utils";
 import { InviteModal } from "@/modals";
+import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
 
 const Team = () => {
   const queryClient = useQueryClient();
@@ -36,4 +37,4 @@ const Team = () => {
   );
 };
 
-export default Team;
+export default AuthenticatedRoute(Team);
