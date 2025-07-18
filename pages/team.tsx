@@ -1,5 +1,4 @@
 import DashboardLayout from "@/layout/DashboardLayout";
-import React from "react";
 
 const Team = () => {
   return (
