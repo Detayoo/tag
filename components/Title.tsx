@@ -10,7 +10,7 @@ type TitleType = {
 
 export const Title = ({ name, description }: TitleType) => (
   <Head>
-    <title>{name} | Tag App</title>
+    <title>{`${name} | Estate Pass`}</title>
     {/* <meta
       name="description"
       content={

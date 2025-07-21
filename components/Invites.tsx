@@ -1,24 +1,24 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { toast } from "sonner";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 
-import { useAuth } from "@/contexts";
-import { getInvitesFn, manageMemberFn } from "@/services";
+import { deleteInviteFn, getInvitesFn } from "@/services";
 import { ListLoader } from "./Loader";
 import { EmptyList, FetchError } from "./Errors";
 import { Pagination } from "./Pagination";
 import { extractError, formatDate, toastMessage } from "@/utils";
 import { useCopyToClipboard } from "@/hooks";
+import { ConfirmActionModal } from "@/modals";
+import { Invite } from "@/types";
 
 export const Invites = () => {
   const router = useRouter();
   const PARAMS = router.query;
-  const { user } = useAuth();
   const [perPage, setPerPage] = useState(5);
   const [itemOffset, setItemOffset] = useState(0);
-  const [managingId, setManagingId] = useState(null);
+  const [showConfirmActionModal, setShowConfirmActionModal] = useState(false);
+  const [selectedInvite, setSelectedInvite] = useState<Invite | null>(null);
   const [currentPage, setCurrentPage] = useState(() =>
     PARAMS?.page ? +PARAMS?.page : 1
   );
@@ -33,10 +33,8 @@ export const Invites = () => {
     enabled: !!currentPage,
   });
 
-  const invites = data?.data?.invites || [];
+  const invites = data?.data?.invites;
   const totalRecords = data?.data?.totalRecords ?? 0;
-
-  console.log(user);
 
   useEffect(() => {
     if (!PARAMS?.page) return;
@@ -55,31 +53,27 @@ export const Invites = () => {
     const query = { page: selected + 1 };
 
     router.push({
-      pathname: "/invites",
+      pathname: "/team",
       query,
     });
   };
 
-  const { mutateAsync } = useMutation({
-    mutationFn: manageMemberFn,
+  const { mutateAsync, isPending } = useMutation({
+    mutationFn: deleteInviteFn,
     onSuccess: (data) => {
-      toast.success(data.message);
-      setManagingId(null);
+      toastMessage("success", data?.message);
+      setSelectedInvite(null);
       refetch();
+      setShowConfirmActionModal(false);
     },
     onError: (error) => {
       toastMessage("error", extractError(error));
-      setManagingId(null);
     },
   });
 
-  const handleManaging = async (team: any, status: "SUSPENDED" | "ENABLED") => {
-    setManagingId(team?.id);
+  const handleCancelInvite = async () => {
     try {
-      await mutateAsync({
-        userId: team?.id,
-        status: status,
-      });
+      await mutateAsync(selectedInvite?.reference as string);
     } catch (err) {}
   };
 
@@ -103,18 +97,20 @@ export const Invites = () => {
     return invites?.map((invite) => (
       <div
         key={invite?.id}
-        className="py-[14px] border-b border-b-[#00042D0D] px-4 font-onest-medium text-[13px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%]"
+        className="py-[14px] border-b border-b-[#00042D0D] px-4 font-onest-medium text-[12px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%] relative"
       >
         <p className="w-[20%] pl-2">{formatDate(invite?.createdAt)}</p>
-        <p className="w-[20%] capitalize pl-2">
+        <p className="w-[15%] capitalize pl-2">
           {invite?.firstName}
           {"  "} {invite?.lastName}
         </p>
 
-        <p className="w-[20%] pl-2 text-[12px]">{invite?.email}</p>
-        <p className="w-[10%] pl-2 text-[12px]">{invite?.roleAssigned}</p>
-        <div className="w-[20%] pl-2 text-[12px] flex items-center gap-x-2 ">
-          <p>{invite?.reference}</p>
+        <p className="w-[15%] pl-2">{invite?.email}</p>
+        <p className="w-[15%] pl-2 capitalize">
+          {invite?.roleAssigned?.replaceAll("_", " ")}
+        </p>
+        <div className="w-[10%] pl-2 flex items-center gap-x-2 ">
+          <p className="max-w-[90%] truncate">{invite?.reference}</p>
           <Image
             onClick={() => {
               copy(invite?.reference);
@@ -127,18 +123,29 @@ export const Invites = () => {
             className="cursor-pointer"
           />
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedInvite(invite);
+            setShowConfirmActionModal(true);
+          }}
+          className="w-[10%] text-error-text pl-2 flex flex-col items-start justify-center gap-y-1 cursor-pointer"
+        >
+          Cancel invite
+        </button>
       </div>
     ));
   };
   return (
-    <div className="mt-5 bg-white p-5 rounded-[10px]">
+    <div className="mt-5 bg-white py-5 rounded-[10px]">
       <div className={`mt-2 w-full overflow-x-auto`}>
         <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%] uppercase">
           <p className="w-[20%] pl-2">date created</p>
-          <p className="w-[20%] pl-2">name</p>
-          <p className="w-[20%] pl-2">email</p>
-          <p className="w-[10%] pl-2">role assigned</p>
-          <p className="w-[20%] pl-2">reference</p>
+          <p className="w-[15%] pl-2">name</p>
+          <p className="w-[15%] pl-2">email</p>
+          <p className="w-[15%] pl-2">role</p>
+          <p className="w-[10%] pl-2">reference</p>
+          <p className="w-[10%] pl-2">actions</p>
         </div>
         <div className="">{renderTable()}</div>
       </div>
@@ -159,12 +166,20 @@ export const Invites = () => {
             setPerPage(e.target.value);
             setCurrentPage(1);
             router.push({
-              pathname: "/invites",
+              pathname: "/team",
               query,
             });
           }}
         />
       </div>
+
+      <ConfirmActionModal
+        showModal={showConfirmActionModal}
+        closeModal={() => setShowConfirmActionModal(false)}
+        actionType={"Cancel invite"}
+        onConfirm={handleCancelInvite}
+        isLoading={isPending}
+      />
     </div>
   );
 };

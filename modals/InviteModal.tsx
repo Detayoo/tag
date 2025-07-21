@@ -1,9 +1,10 @@
+import { useRef } from "react";
 import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { extractError, inviteSchema, toastMessage } from "@/utils";
+import { extractError, handleScrollToTop, inviteSchema, toastMessage } from "@/utils";
 import { TextField, SelectField, Button, ModalContainer } from "@/components";
 import { createInviteFn, getAllSectorsFn } from "@/services";
 import { SelectItem } from "@/components/ui/select";
@@ -21,12 +22,20 @@ export const InviteModal = ({
     watch,
     handleSubmit,
     control,
+    reset,
   } = useForm({
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      role: "",
+      sectorId: "",
+    },
     resolver: zodResolver(inviteSchema),
   });
   const values = watch();
   const queryClient = useQueryClient();
-
+  const modalRef = useRef<HTMLDivElement>(null);
   const { data: sectors } = useQuery({
     queryKey: ["sectors"],
     queryFn: getAllSectorsFn,
@@ -35,9 +44,11 @@ export const InviteModal = ({
   const { isPending, mutateAsync } = useMutation({
     mutationFn: createInviteFn,
     onSuccess: (data) => {
+      reset();
       toastMessage("success", data?.message);
       queryClient.invalidateQueries({ queryKey: ["invites"] });
       closeModal();
+      handleScrollToTop(modalRef);
     },
     onError: (error) => {
       toastMessage("error", extractError(error));
@@ -59,6 +70,7 @@ export const InviteModal = ({
   return (
     <ModalContainer showModal={showModal} closeModal={closeModal}>
       <div
+        ref={modalRef}
         className={`relative bg-grey z-[99] w-[30rem] max-h-[90vh] flex flex-col py-6 px-6 rounded-[5px] overflow-y-auto ${
           showModal ? "mt-0" : "mt-[5rem]"
         } fast_animation`}
@@ -123,6 +135,7 @@ export const InviteModal = ({
             control={control}
             render={({ field }) => (
               <SelectField
+                disabled
                 label="Sector"
                 error={errors?.sectorId?.message as string}
                 placeholder="Select sector"

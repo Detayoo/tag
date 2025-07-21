@@ -1,4 +1,4 @@
-export const SIDEBAR_ROUTES = [
+export const OPRA_ROUTES = [
   {
     name: "Home",
     url: "/dashboard",
@@ -26,6 +26,20 @@ export const SIDEBAR_ROUTES = [
   {
     name: "Settings",
     url: "/settings",
+    icon: "/icons/nav/cog.svg",
+  },
+];
+
+export const MERCHANT_ROUTES = [
+  {
+    name: "Members",
+    url: "/sector/members",
+    icon: "/icons/nav/home.svg",
+  },
+
+  {
+    name: "Settings",
+    url: "/sector/settings",
     icon: "/icons/nav/cog.svg",
   },
 ];
