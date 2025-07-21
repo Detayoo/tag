@@ -1,14 +1,14 @@
 import { useAuth } from "@/contexts/AuthContext";
-import React, { useEffect } from "react";
-import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { loginSchema } from "@/utils/validators";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
+import z from "zod";
+
+import { loginSchema } from "@/utils/validators";
 import { extractError, toastMessage } from "@/utils/helpers";
 import { PasswordField, TextField } from "@/components/TextField";
-import Link from "next/link";
 import { Button } from "@/components/Button";
 import { loginFn } from "@/services/queries/auth";
 

@@ -1,7 +1,6 @@
 import { ForgotPasswordForm } from "@/Forms/ForgotPasswordForm";
 import { Title } from "@/components/Title";
 import { OnboardingLayout } from "@/layout/OnboardingLayout";
-import React from "react";
 
 const forgotPassword = () => {
   return (
