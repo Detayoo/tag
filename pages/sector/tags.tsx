@@ -10,6 +10,7 @@ import { getSectorTagsFn } from "@/services";
 import { formatDate } from "@/utils";
 import { SectorTag } from "@/types";
 import { TagDetails } from "@/modals";
+import { Title } from "@/components/Title";
 
 const TagsPage = () => {
   const router = useRouter();
@@ -100,6 +101,7 @@ const TagsPage = () => {
   };
   return (
     <DashboardLayout title="Tags">
+      <Title name="Tags" description="View all tags" />
       <div className="mt-5 bg-white py-5 rounded-[10px]">
         <div className={`mt-2 w-full overflow-x-auto`}>
           <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%] uppercase">
