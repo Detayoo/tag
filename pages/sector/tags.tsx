@@ -54,7 +54,7 @@ const TagsPage = () => {
 
   const renderTable = () => {
     if (isFetching) {
-      return <ListLoader message="Loading please wait..." />;
+      return <ListLoader message="Fetching tags..." />;
     }
     if (isError) {
       return (

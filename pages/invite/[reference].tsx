@@ -78,7 +78,7 @@ const InvitationAcceptancePage = () => {
     if (isError)
       return (
         <div className="w-[85%] mx-auto">
-          <FetchError message={extractError(error)} refetch={() => refetch()} />
+          <FetchError message={extractError(error)} refetch={refetch} />
         </div>
       );
     return (

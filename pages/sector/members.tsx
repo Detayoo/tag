@@ -82,7 +82,7 @@ const MembersPage = () => {
 
   const renderTable = () => {
     if (isFetching) {
-      return <ListLoader message="Loading please wait..." />;
+      return <ListLoader message="Fetching members..." />;
     }
     if (isError) {
       return (
