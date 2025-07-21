@@ -37,7 +37,7 @@ import { authenticatedApi, baseApi } from "./api";
 
 export const getData = async <T = any>(
   endpoint: string,
-  params?: Record<string, any>, // This is correctly defined for GET params
+  params?: Record<string, any> | null, // This is correctly defined for GET params
   authenticated: boolean = true
 ): Promise<T> => {
   try {
