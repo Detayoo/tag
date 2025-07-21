@@ -37,16 +37,19 @@ export const LoginForm = () => {
   const { isPending, mutateAsync } = useMutation({
     mutationFn: loginFn,
     onSuccess: (data) => {
-      setToken(data?.data?.token);
-      setAuthUser(data?.data?.user);
-
       if (!data?.data?.user?.isVerified) {
         toastMessage("error", "You are not verified yet");
         return;
       }
+      setToken(data?.data?.token);
+      setAuthUser(data?.data?.user);
+
       if (data?.data?.user?.role === "opra") {
         Router.push("/dashboard");
-      } else if (data?.data?.user?.role === "sector_controller") {
+      } else if (
+        data?.data?.user?.role === "sector_controller" &&
+        data?.data?.user?.isVerified
+      ) {
         Router.push("/sector/members");
       }
     },
@@ -65,12 +68,14 @@ export const LoginForm = () => {
   };
 
   useEffect(() => {
-    if (user?.role === "opra" && user?.isVerified) {
-      Router.push("/dashboard");
-    }
+    if (user?.isVerified) {
+      if (user?.role === "opra") {
+        Router.push("/dashboard");
+      }
 
-    if (user?.role === "sector_controller" && user?.isVerified) {
-      Router.push("/sector/members");
+      if (user?.role === "sector_controller") {
+        Router.push("/sector/members");
+      }
     }
   }, [user, Router]);
 

@@ -2,6 +2,7 @@ export * from "./invites";
 export * from "./auth";
 export * from "./members";
 export * from "./settings";
+export * from "./tags"; 
 
 export type PaginationType = {
   perPage: number;

@@ -164,9 +164,7 @@ const MembersPage = () => {
             totalRecords={totalRecords ?? 0}
             handlePageClick={handlePageClick}
             handlePerPage={(e: any) => {
-              const query: any = { page: 1 };
-              if (PARAMS?.status) query.status = PARAMS?.status;
-              if (PARAMS?.isActive) query.isActive = PARAMS?.isActive;
+              const query: any = { page: 1 }; 
               setPerPage(e.target.value);
               setCurrentPage(1);
               router.push({

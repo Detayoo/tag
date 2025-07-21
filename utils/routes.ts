@@ -36,6 +36,11 @@ export const MERCHANT_ROUTES = [
     url: "/sector/members",
     icon: "/icons/nav/home.svg",
   },
+  {
+    name: "Tags",
+    url: "/sector/tags",
+    icon: "/icons/nav/tags.svg",
+  },
 
   {
     name: "Settings",

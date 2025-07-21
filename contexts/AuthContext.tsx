@@ -50,7 +50,6 @@ const reducer: any = (state: AuthContextType, action: any) => {
 
   switch (action.type) {
     case "GET-CREDENTIALS":
-      console.log("got credentials");
       return {
         ...state,
         token: decrypt(token),
@@ -144,7 +143,6 @@ export const AuthProvider = ({ children }: Children) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   useEffect((): void => {
-    console.log("useEffect");
     dispatch({ type: "GET-CREDENTIALS" });
   }, [state?.loading]);
 
