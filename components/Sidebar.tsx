@@ -1,17 +1,15 @@
 import Image from "next/image";
-import React from "react";
 import { usePathname } from "next/navigation";
-import { OPRA_ROUTES, MERCHANT_ROUTES } from "@/utils/routes";
 import Link from "next/link";
-import { useAuth } from "@/contexts";
 import { useRouter } from "next/router";
 
-// import { SIDEBAR_ROUTES } from "@/utils";
+import { OPRA_ROUTES, MERCHANT_ROUTES } from "@/utils/routes";
+import { useAuth } from "@/contexts";
 
 export const Sidebar = () => {
+  const router = useRouter();
   const pathname = usePathname();
   const { user, logout } = useAuth();
-  const router = useRouter();
   const SIDEBAR_ROUTES =
     user?.role?.toLowerCase() === "opra" ? OPRA_ROUTES : MERCHANT_ROUTES;
 
