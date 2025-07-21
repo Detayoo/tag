@@ -23,7 +23,7 @@ export const FetchError = ({
         height={107}
       />
 
-      <p className="my-[20px] text-[14px] max-w-[350px]">{message}</p>
+      <p className="my-[20px] text-[14px] max-w-[350px] opacity-90">{message}</p>
 
       {errorCode !== 403 && (
         <button
@@ -58,7 +58,7 @@ export const EmptyList = ({
         height={107}
       />
 
-      <p className="text-[18px] mt-[30px]">{message1}</p>
+      <p className="text-[18px] mt-[30px] opacity-90">{message1}</p>
       <p className="mt-[5px] opacity-70">{message2 ?? "No record found"}</p>
     </div>
   );

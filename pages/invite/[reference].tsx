@@ -77,7 +77,9 @@ const InvitationAcceptancePage = () => {
     if (isFetching || !reference) return <BigLoader message="Loading..." />;
     if (isError)
       return (
-        <FetchError message={extractError(error)} refetch={() => refetch()} />
+        <div className="w-[85%] mx-auto">
+          <FetchError message={extractError(error)} refetch={refetch} />
+        </div>
       );
     return (
       <div className="w-[85%] mx-auto">

@@ -5,6 +5,7 @@ import DashboardLayout from "@/layout/DashboardLayout";
 import { ProfileTab } from "@/components/ProfileTab";
 import { ChangePasswordTab } from "@/components/ChangePassword";
 import { Title } from "@/components/Title";
+import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
 
 const SettingsPage = () => {
   const router = useRouter();
@@ -74,4 +75,4 @@ const SettingsPage = () => {
   );
 };
 
-export default SettingsPage;
+export default AuthenticatedRoute(SettingsPage);

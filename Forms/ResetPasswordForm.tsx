@@ -74,8 +74,11 @@ export const ResetPasswordForm = () => {
   };
 
   useEffect(() => {
-    if (user) {
+    if (user?.role === "opra" && user?.isVerified) {
       Router.push("/dashboard");
+    }
+    if (user?.role === "sector_controller" && user?.isVerified) {
+      Router.push("/sector/members");
     }
   }, [user, Router]);
 

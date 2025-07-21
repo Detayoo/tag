@@ -91,9 +91,7 @@ const TextField = ({
       <div
         className={`rounded-[5px] border pr-4 flex justify-between items-center ${
           disabled ? "bg-disabled-bg" : "bg-white"
-        } ${
-          error ? "border-red-500" : "border-border"
-        }`}
+        } ${error ? "border-red-500" : "border-border"}`}
       >
         <Input
           type="text"
@@ -217,6 +215,7 @@ const PasswordField = ({
           placeholder={placeholder}
           disabled={disabled}
           onChange={onChange}
+          autoComplete={(rest.autoComplete as string) ?? "new-password"}
           {...rest}
           className={`w-full h-12 py-1 text-[14px] placeholder:text-[#00042D26] caret-default-black placeholder:text-sm focus:outline-none flex-1`}
         />

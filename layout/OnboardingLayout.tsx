@@ -1,8 +1,7 @@
-import { useAuth } from "@/contexts/AuthContext";
-import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { ReactNode, useEffect } from "react";
+
+import { useAuth } from "@/contexts/AuthContext";
 
 export const OnboardingLayout = ({
   children,
@@ -10,13 +9,17 @@ export const OnboardingLayout = ({
   children: ReactNode;
 }>) => {
   const { user } = useAuth();
-  const Router = useRouter();
+  const router = useRouter();
 
   useEffect(() => {
-    if (user?.email) {
-      Router?.replace("/dashboard");
+    if (user?.email && user?.role === "opra") {
+      router?.replace("/dashboard");
     }
-  }, [user?.email]);
+
+    if (user?.email && user?.role === "sector_controller") {
+      router?.replace("/sector/members");
+    }
+  }, [user?.email, user?.role]);
 
   return (
     <div className="w-full h-screen flex">
