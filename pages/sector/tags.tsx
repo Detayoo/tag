@@ -8,6 +8,8 @@ import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
 import DashboardLayout from "@/layout/DashboardLayout";
 import { getSectorTagsFn } from "@/services";
 import { formatDate } from "@/utils";
+import { SectorTag } from "@/types";
+import { TagDetails } from "@/modals";
 
 const TagsPage = () => {
   const router = useRouter();
@@ -17,6 +19,8 @@ const TagsPage = () => {
   const [currentPage, setCurrentPage] = useState(() =>
     PARAMS?.page ? +PARAMS?.page : 1
   );
+  const [showTagDetails, setShowTagDetails] = useState(false);
+  const [selectedTag, setSelectedTag] = useState<SectorTag | null>(null);
   const { data, isFetching, isError, refetch } = useQuery({
     queryKey: ["tags", currentPage, perPage],
     queryFn: () =>
@@ -83,11 +87,13 @@ const TagsPage = () => {
 
         <button
           type="button"
-          className={`w-[10%] pl-2 flex flex-col items-start justify-center gap-y-1 cursor-pointer ${
-            tag?.status === "unpaid" ? "text-error-text" : "text-success-text"
-          }`}
+          className={`w-[10%] pl-2 flex flex-col items-start justify-center gap-y-1 cursor-pointer`}
+          onClick={() => {
+            setSelectedTag(tag);
+            setShowTagDetails(true);
+          }}
         >
-          {tag?.status === "unpaid" ? "Pay" : "Renew"}
+          View
         </button>
       </div>
     ));
@@ -128,6 +134,11 @@ const TagsPage = () => {
           />
         </div>
       </div>
+      <TagDetails
+        showModal={showTagDetails}
+        closeModal={() => setShowTagDetails(false)}
+        tag={selectedTag}
+      />
     </DashboardLayout>
   );
 };
