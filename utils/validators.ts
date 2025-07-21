@@ -37,8 +37,7 @@ export const inviteSchema = z
     sectorId: string().optional(),
   })
   .refine(
-    (data) =>
-      data.role?.trim() !== "opra" ? !!data.sectorId?.trim() : true,
+    (data) => (data.role?.trim() !== "opra" ? !!data.sectorId?.trim() : true),
     {
       path: ["sectorId"],
       message: "Sector is required when role is provided",
@@ -52,3 +51,16 @@ export const acceptInviteSchema = z.object({
   password: string().min(8).nonempty({ message: "Password is required" }),
   role: string().nonempty({ message: "Role is required" }),
 });
+
+export const changePasswordSchema = z
+  .object({
+    oldPassword: string().nonempty({ message: "Old password is required" }),
+    newPassword: string()
+      .min(6, { message: "New password must be at least 6 characters" })
+      .nonempty({ message: "New password is required" }),
+    password: z.string().nonempty({ message: "Confirm password is required" }),
+  })
+  .refine((data) => data.newPassword === data.password, {
+    path: ["password"],
+    message: "Passwords do not match",
+  });
