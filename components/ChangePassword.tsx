@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
+import Router from "next/router";
 
 import { changePasswordSchema } from "@/utils/validators";
 import { Button } from "@/components/Button";
@@ -23,8 +24,12 @@ export const ChangePasswordTab = () => {
   const { mutateAsync: changePassword, isPending } = useMutation({
     mutationFn: changePasswordFn,
     onSuccess: (data) => {
-      toastMessage("success", data?.message);
+      toastMessage("success", `${data?.message}, please login again`);
       reset();
+      Router.replace("/login");
+      setTimeout(() => {
+        localStorage.clear();
+      }, 500);
     },
     onError: (error) => {
       toastMessage("error", extractError(error));
