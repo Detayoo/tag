@@ -37,16 +37,18 @@ export type LoginResponse = {
   status: true;
   data: {
     token: string;
-    user: {
-      id: string;
-      name: string;
-      email: string;
-      role: string;
-      isVerified: boolean;
-      sectorId: string | null;
-      deletedAt: string | null;
-      createdAt: string;
-      updatedAt: string;
-    };
+    user: LoggedInUser;
   };
+};
+
+export type LoggedInUser = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  isVerified: boolean;
+  sectorId: string | null;
+  deletedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
 };
