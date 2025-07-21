@@ -41,7 +41,7 @@ export const ChangePasswordTab = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="max-w-md space-y-7">
+    <form onSubmit={handleSubmit(onSubmit)} className="w-full xs:max-w-md space-y-7">
       <p className="text-[18px] mb-10">Change Password</p>
       <PasswordField
         label="Old Password"
