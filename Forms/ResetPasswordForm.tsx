@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
-import { loginSchema, resetPasswordSchema } from "@/utils/validators";
+import { resetPasswordSchema } from "@/utils/validators";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -11,8 +11,7 @@ import {
   handleNoAlphabetInput,
   toastMessage,
 } from "@/utils/helpers";
-import { PasswordField, TextField } from "@/components/TextField";
-import Link from "next/link";
+import { PasswordField } from "@/components/TextField";
 import { Button } from "@/components/Button";
 import { resetPasswordFn } from "@/services/queries/auth";
 
@@ -104,7 +103,12 @@ export const ResetPasswordForm = () => {
           label="Confirm New Password"
         />
 
-        <Button type="submit" title="Proceed" />
+        <Button
+          type="submit"
+          disabled={!isValid || isPending}
+          title={`Proceed`}
+          loading={isPending}
+        />
       </form>
     </div>
   );
