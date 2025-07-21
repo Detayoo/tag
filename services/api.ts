@@ -33,7 +33,7 @@ export const authenticatedApi = () => {
         if (typeof window !== "undefined") {
           toast.error("You are not authenticated, please login");
           localStorage.clear();
-          window.location.replace("/");
+          window.location.replace("/login");
           return;
         }
       }

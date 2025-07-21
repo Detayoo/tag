@@ -44,13 +44,16 @@ export const LoginForm = () => {
       setToken(data?.data?.token);
       setAuthUser(data?.data?.user);
 
-      if (data?.data?.user?.role === "opra") {
-        Router.push("/dashboard");
-      } else if (
+      if (
         data?.data?.user?.role === "sector_controller" &&
         data?.data?.user?.isVerified
       ) {
         Router.push("/sector/members");
+        return;
+      }
+
+      if (data?.data?.user?.role === "opra") {
+        Router.push("/dashboard");
       }
     },
     onError: (error) => {
@@ -66,18 +69,6 @@ export const LoginForm = () => {
       });
     } catch (error) {}
   };
-
-  useEffect(() => {
-    if (user?.isVerified) {
-      if (user?.role === "opra") {
-        Router.push("/dashboard");
-      }
-
-      if (user?.role === "sector_controller") {
-        Router.push("/sector/members");
-      }
-    }
-  }, [user, Router]);
 
   return (
     <div className="flex flex-col gap-y-8 mt-14">

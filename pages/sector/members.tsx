@@ -104,22 +104,20 @@ const MembersPage = () => {
     return members?.map((member) => (
       <div
         key={member?.id}
-        className="py-[14px] border-b border-b-[#00042D0D] px-4 font-onest-medium text-[12px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%] relative"
+        className="py-[14px] border-b border-b-[#00042D0D] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] relative"
       >
         <p className="w-[10%] capitalize pl-2">{member?.name}</p>
 
-        <p className="w-[10%] pl-2">{member?.email}</p>
-        <p className="w-[14%] pl-2 capitalize">
+        <p className="w-[15%] pl-2 truncate">{member?.email}</p>
+        <p className="w-[15%] pl-2 capitalize">
           {member?.role?.replaceAll("_", " ")}
         </p>
         <p className="w-[10%] pl-2 truncate">{member?.sector?.name}</p>
-        <p className="w-[10%] pl-2 truncate">
-          {member?.isVerified ? "Yes" : "No"}
-        </p>
-        <p className="w-[10%] pl-2 truncate">
+
+        <p className="w-[12%] pl-2 truncate">
           {member?.isSuspended ? "Yes" : "No"}
         </p>
-        <p className="w-[14%] pl-2 truncate">
+        <p className="w-[15%] pl-2 truncate">
           {member?.isSuperAdmin ? "Yes" : "No"}
         </p>
 
@@ -143,14 +141,13 @@ const MembersPage = () => {
       <Title name="Members" description="View all members" />
       <div className="mt-5 bg-white py-5 rounded-[10px]">
         <div className={`mt-2 w-full overflow-x-auto`}>
-          <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%] uppercase">
+          <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] uppercase">
             <p className="w-[10%] pl-2">name</p>
-            <p className="w-[10%] pl-2">email</p>
-            <p className="w-[14%] pl-2">role</p>
+            <p className="w-[15%] pl-2">email</p>
+            <p className="w-[15%] pl-2">role</p>
             <p className="w-[10%] pl-2">sector</p>
-            <p className="w-[10%] pl-2">is verified?</p>
-            <p className="w-[10%] pl-2">is suspended?</p>
-            <p className="w-[14%] pl-2">is super admin?</p>
+            <p className="w-[12%] pl-2">is suspended?</p>
+            <p className="w-[15%] pl-2">is super admin?</p>
             <p className="w-[10%] pl-2">actions</p>
           </div>
           <div className="">{renderTable()}</div>

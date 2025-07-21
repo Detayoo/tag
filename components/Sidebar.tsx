@@ -21,7 +21,7 @@ export const Sidebar = () => {
   };
 
   return (
-    <div className="w-[280px] bg-[#f3f4f8] border-r border-border h-screen p-[20px]">
+    <div className="md:block hidden w-[280px] bg-[#f3f4f8] border-r border-border h-screen p-[20px]">
       <div className="bg-white p-[10px] rounded-[5px] flex">
         {/* <Image width={40} height={40} src={} alt="" /> */}
         <h3 className="font-[600]">Title</h3>
@@ -59,7 +59,7 @@ export const Sidebar = () => {
         </div>
         <button
           type="button"
-          className="p-[10px] flex  items-center gap-[10px] mt-[10px] border border-transparent"
+          className="p-[10px] flex  items-center gap-[10px] mt-[10px] border border-transparent cursor-pointer"
           onClick={() => {
             logout();
             router.push("/login");

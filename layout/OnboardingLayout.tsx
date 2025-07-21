@@ -13,10 +13,14 @@ export const OnboardingLayout = ({
   const Router = useRouter();
 
   useEffect(() => {
-    if (user?.email) {
+    if (user?.email && user?.role === "opra") {
       Router?.replace("/dashboard");
     }
-  }, [user?.email]);
+
+    if (user?.email && user?.role === "sector_controller") {
+      Router?.replace("/sector/members");
+    }
+  }, [user?.email, user?.role]);
 
   return (
     <div className="w-full h-screen flex">

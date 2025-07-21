@@ -37,7 +37,7 @@ export const MERCHANT_ROUTES = [
     icon: "/icons/nav/home.svg",
   },
   {
-    name: "Tags",
+    name: "Vehicle Tags",
     url: "/sector/tags",
     icon: "/icons/nav/tags.svg",
   },
