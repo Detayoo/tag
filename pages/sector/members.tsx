@@ -5,7 +5,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { getMembersFn, manageMemberFn } from "@/services";
 import { ListLoader } from "@/components/Loader";
 import { EmptyList, FetchError, Pagination } from "@/components";
-import { extractError, formatDate, toastMessage } from "@/utils";
+import { extractError, toastMessage } from "@/utils";
 import { ConfirmActionModal } from "@/modals";
 import { Member } from "@/types";
 import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
@@ -14,7 +14,7 @@ import DashboardLayout from "@/layout/DashboardLayout";
 const MembersPage = () => {
   const router = useRouter();
   const PARAMS = router.query;
-  const [perPage, setPerPage] = useState(5);
+  const [perPage, setPerPage] = useState(50);
   const [itemOffset, setItemOffset] = useState(0);
   const [showConfirmActionModal, setShowConfirmActionModal] = useState(false);
   const [selectedMember, setSelectedMember] = useState<Member | null>(null);
@@ -164,7 +164,7 @@ const MembersPage = () => {
             totalRecords={totalRecords ?? 0}
             handlePageClick={handlePageClick}
             handlePerPage={(e: any) => {
-              const query: any = { page: 1 }; 
+              const query: any = { page: 1 };
               setPerPage(e.target.value);
               setCurrentPage(1);
               router.push({

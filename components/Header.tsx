@@ -1,5 +1,5 @@
 import Image from "next/image";
-import React from "react";
+
 import { useAuth } from "@/contexts";
 
 export const Header = ({ title }: { title: string }) => {

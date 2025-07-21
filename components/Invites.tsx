@@ -15,7 +15,7 @@ import { Invite } from "@/types";
 export const Invites = () => {
   const router = useRouter();
   const PARAMS = router.query;
-  const [perPage, setPerPage] = useState(5);
+  const [perPage, setPerPage] = useState(50);
   const [itemOffset, setItemOffset] = useState(0);
   const [showConfirmActionModal, setShowConfirmActionModal] = useState(false);
   const [selectedInvite, setSelectedInvite] = useState<Invite | null>(null);

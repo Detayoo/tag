@@ -12,7 +12,7 @@ import { formatDate } from "@/utils";
 const TagsPage = () => {
   const router = useRouter();
   const PARAMS = router.query;
-  const [perPage, setPerPage] = useState(5);
+  const [perPage, setPerPage] = useState(50);
   const [itemOffset, setItemOffset] = useState(0);
   const [currentPage, setCurrentPage] = useState(() =>
     PARAMS?.page ? +PARAMS?.page : 1
