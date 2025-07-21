@@ -19,8 +19,6 @@ const formSchema = z.object({
     .min(1, "Password Field cannot be empty"),
 });
 
-type FormData = z.infer<typeof formSchema>;
-
 export const LoginForm = () => {
   const Router = useRouter();
   const { setAuthUser, user, setToken } = useAuth();
@@ -48,20 +46,9 @@ export const LoginForm = () => {
       }
       if (data?.data?.user?.role === "opra") {
         Router.push("/dashboard");
-      } else if (data?.data?.user?.role === "sector") {
+      } else if (data?.data?.user?.role === "sector_controller") {
         Router.push("/sector/members");
       }
-
-      // if (data?.data?.user?.role !== "admin") {
-      //   toastMessage("error", "You are not eligible to view this portal");
-      //   return;
-      // }
-      // setAuthUser(data?.data?.);
-      // setToken(data?.data?.token);
-      // if (data?.data?.user?.isVerified) {
-      //   toastMessage("success", "Login successful");
-      //   Router.push("/home");
-      // } else Router.push(`/verification?email=${data?.data?.user?.email}`);
     },
     onError: (error) => {
       toastMessage("error", extractError(error));
@@ -78,8 +65,12 @@ export const LoginForm = () => {
   };
 
   useEffect(() => {
-    if (user) {
+    if (user?.role === "opra" && user?.isVerified) {
       Router.push("/dashboard");
+    }
+
+    if (user?.role === "sector_controller" && user?.isVerified) {
+      Router.push("/sector/members");
     }
   }, [user, Router]);
 

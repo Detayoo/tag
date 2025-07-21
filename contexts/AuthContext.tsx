@@ -13,7 +13,7 @@ import React, {
 // import { encrypt, decrypt, hashedValue } from "@/utils/helpers";
 
 import { decrypt, encrypt } from "@/utils";
-import { LoginDetailsType } from "@/types/auth";
+import { LoggedInUser } from "@/types/auth";
 
 interface Children {
   children: any;
@@ -22,11 +22,11 @@ interface Children {
 interface AuthContextType {
   loading: boolean;
   token: string | null;
-  user: LoginDetailsType | null;
+  user: LoggedInUser | null;
   getCredentials?: () => void;
-  setToken?: (e: string) => void;
-  setAuthUser?: (e: LoginDetailsType) => void;
-  logout?: () => void;
+  setToken: (e: string) => void;
+  setAuthUser: (e: LoggedInUser) => void;
+  logout: () => void;
 }
 
 const initialState: AuthContextType = {
@@ -154,7 +154,7 @@ export const AuthProvider = ({ children }: Children) => {
     user: state?.user,
     getCredentials: () => dispatch({ type: "GET-CREDENTIALS" }),
     setToken: (payload: string) => dispatch({ type: "SET-TOKEN", payload }),
-    setAuthUser: (payload: LoginDetailsType) =>
+    setAuthUser: (payload: LoggedInUser) =>
       dispatch({ type: "SET-USER", payload }),
 
     logout: () => dispatch({ type: "LOGOUT" }),
