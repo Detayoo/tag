@@ -4,14 +4,16 @@ import { usePathname } from "next/navigation";
 import { OPRA_ROUTES, MERCHANT_ROUTES } from "@/utils/routes";
 import Link from "next/link";
 import { useAuth } from "@/contexts";
+import { useRouter } from "next/router";
 
 // import { SIDEBAR_ROUTES } from "@/utils";
 
 export const Sidebar = () => {
   const pathname = usePathname();
-  const {user} = useAuth()
-
-  const SIDEBAR_ROUTES =  user?.role?.toLowerCase() === 'opra' ? OPRA_ROUTES : MERCHANT_ROUTES
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const SIDEBAR_ROUTES =
+    user?.role?.toLowerCase() === "opra" ? OPRA_ROUTES : MERCHANT_ROUTES;
 
   const activeLink = (link: string) => {
     if (pathname?.startsWith(link)) {
@@ -57,6 +59,17 @@ export const Sidebar = () => {
             </Link>
           ))}
         </div>
+        <button
+          type="button"
+          className="p-[10px] flex  items-center gap-[10px] mt-[10px] border border-transparent"
+          onClick={() => {
+            logout();
+            router.push("/login");
+          }}
+        >
+          <Image src="/icons/logout.svg" width={24} height={24} alt="logout" />
+          <p className="text-[14px]">Logout</p>
+        </button>
       </div>
     </div>
   );
