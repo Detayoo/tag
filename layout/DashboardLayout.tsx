@@ -17,7 +17,7 @@ const DashboardLayout = ({
       <div className="flex flex-col flex-1">
         <Header title={title} />
 
-        <div ref={childrenRef} className="flex-1 overflow-y-auto p-8">
+        <div ref={childrenRef} className="flex-1 overflow-y-auto p-8 bg-[#f9f9f9]">
           {children}
         </div>
       </div>

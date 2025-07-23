@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import Image from "next/image";
 import { format } from "date-fns";
+
 import { ModalContainer } from "@/components/ModalContainer";
 import { SectorTag } from "@/types";
 import { formatDate } from "@/utils";
