@@ -54,8 +54,8 @@ export const Sidebar = () => {
         type="button"
         className="py-[10px] h-12 flex items-center gap-8 mt-[10px] border border-transparent cursor-pointer"
         onClick={() => {
-          logout();
           router.replace("/login");
+          logout();
         }}
       >
         <div className={`w-[5px] rounded-[5px] h-full opacity-0`} />

@@ -70,8 +70,8 @@ export const Header = ({ title }: { title: string }) => {
             type="button"
             className="w-full py-4 text-sm  flex items-center gap-x-5 cursor-pointer"
             onClick={() => {
-              logout();
               router.replace("/login");
+              logout();
             }}
           >
             <Image
