@@ -80,15 +80,21 @@ const TagsPage = () => {
         className="py-[14px] border-b border-b-[#00042D0D] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] relative"
       >
         <p className="w-[18%] pl-2">{formatDate(tag?.createdAt)}</p>
-        <p className="w-[15%] pl-2">{tag?.name}</p>
-        <p className="w-[10%] pl-2">{tag?.tagNumber}</p>
-        <p className="w-[13%] pl-2">{tag?.registrationNumber}</p>
-        <p className="w-[20%] pl-2">{tag?.address}</p>
-        <p className="w-[10%] pl-2 capitalize">{tag?.status}</p>
+        <p className="w-[15%] pl-2">{tag?.name ?? "-"}</p>
+        <p className="w-[10%] pl-2">{tag?.tagNumber ?? "-"}</p>
+        <p className="w-[13%] pl-2">{tag?.registrationNumber ?? "-"}</p>
+        <p className="w-[20%] pl-2 truncate">{tag?.address ?? "-"}</p>
+        <p
+          className={`w-[10%] pl-2 capitalize ${
+            tag?.status === "paid" ? "text-green-500" : "text-red-500"
+          }`}
+        >
+          {tag?.status ?? "-"}
+        </p>
 
         <button
           type="button"
-          className={`w-[10%] pl-2 flex flex-col items-start justify-center gap-y-1 cursor-pointer`}
+          className={`w-[10%] pl-2 flex flex-col items-start justify-center gap-y-1 cursor-pointer underline text-primary`}
           onClick={() => {
             setSelectedTag(tag);
             setShowTagDetails(true);
@@ -111,6 +117,7 @@ const TagsPage = () => {
             <p className="w-[13%] pl-2">registration no.</p>
             <p className="w-[20%] pl-2">address</p>
             <p className="w-[10%] pl-2">status</p>
+            <p className="w-[10%] pl-2">action</p>
           </div>
           <div className="">{renderTable()}</div>
         </div>
