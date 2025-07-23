@@ -6,8 +6,7 @@ import { useAuth } from "@/contexts";
 import { MERCHANT_ROUTES, OPRA_ROUTES } from "@/utils/routes";
 export const Sidebar = () => {
   const { user, logout } = useAuth();
-  const SIDEBAR_ROUTES =
-    user?.role === "operator" ? OPRA_ROUTES : MERCHANT_ROUTES;
+  const SIDEBAR_ROUTES = user?.role === "opra" ? OPRA_ROUTES : MERCHANT_ROUTES;
 
   const router = useRouter();
   const currentPath = usePathname();
