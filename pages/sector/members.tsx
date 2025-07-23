@@ -5,16 +5,17 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { getMembersFn, manageMemberFn } from "@/services";
 import { ListLoader } from "@/components/Loader";
 import { EmptyList, FetchError, Pagination } from "@/components";
-import { extractError, formatDate, toastMessage } from "@/utils";
+import { extractError, toastMessage } from "@/utils";
 import { ConfirmActionModal } from "@/modals";
 import { Member } from "@/types";
 import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
 import DashboardLayout from "@/layout/DashboardLayout";
+import { Title } from "@/components/Title";
 
 const MembersPage = () => {
   const router = useRouter();
   const PARAMS = router.query;
-  const [perPage, setPerPage] = useState(5);
+  const [perPage, setPerPage] = useState(50);
   const [itemOffset, setItemOffset] = useState(0);
   const [showConfirmActionModal, setShowConfirmActionModal] = useState(false);
   const [selectedMember, setSelectedMember] = useState<Member | null>(null);
@@ -82,7 +83,7 @@ const MembersPage = () => {
 
   const renderTable = () => {
     if (isFetching) {
-      return <ListLoader message="Loading please wait..." />;
+      return <ListLoader message="Fetching members..." />;
     }
     if (isError) {
       return (
@@ -103,22 +104,20 @@ const MembersPage = () => {
     return members?.map((member) => (
       <div
         key={member?.id}
-        className="py-[14px] border-b border-b-[#00042D0D] px-4 font-onest-medium text-[12px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%] relative"
+        className="py-[14px] border-b border-b-[#00042D0D] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] relative"
       >
         <p className="w-[10%] capitalize pl-2">{member?.name}</p>
 
-        <p className="w-[10%] pl-2">{member?.email}</p>
-        <p className="w-[14%] pl-2 capitalize">
+        <p className="w-[15%] pl-2 truncate">{member?.email}</p>
+        <p className="w-[15%] pl-2 capitalize">
           {member?.role?.replaceAll("_", " ")}
         </p>
         <p className="w-[10%] pl-2 truncate">{member?.sector?.name}</p>
-        <p className="w-[10%] pl-2 truncate">
-          {member?.isVerified ? "Yes" : "No"}
-        </p>
-        <p className="w-[10%] pl-2 truncate">
+
+        <p className="w-[12%] pl-2 truncate">
           {member?.isSuspended ? "Yes" : "No"}
         </p>
-        <p className="w-[14%] pl-2 truncate">
+        <p className="w-[15%] pl-2 truncate">
           {member?.isSuperAdmin ? "Yes" : "No"}
         </p>
 
@@ -139,16 +138,16 @@ const MembersPage = () => {
   };
   return (
     <DashboardLayout title="Members">
+      <Title name="Members" description="View all members" />
       <div className="mt-5 bg-white py-5 rounded-[10px]">
         <div className={`mt-2 w-full overflow-x-auto`}>
-          <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:max-w-[130%] 2xs:max-w-[200%] uppercase">
+          <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] uppercase">
             <p className="w-[10%] pl-2">name</p>
-            <p className="w-[10%] pl-2">email</p>
-            <p className="w-[14%] pl-2">role</p>
+            <p className="w-[15%] pl-2">email</p>
+            <p className="w-[15%] pl-2">role</p>
             <p className="w-[10%] pl-2">sector</p>
-            <p className="w-[10%] pl-2">is verified?</p>
-            <p className="w-[10%] pl-2">is suspended?</p>
-            <p className="w-[14%] pl-2">is super admin?</p>
+            <p className="w-[12%] pl-2">is suspended?</p>
+            <p className="w-[15%] pl-2">is super admin?</p>
             <p className="w-[10%] pl-2">actions</p>
           </div>
           <div className="">{renderTable()}</div>
@@ -165,8 +164,6 @@ const MembersPage = () => {
             handlePageClick={handlePageClick}
             handlePerPage={(e: any) => {
               const query: any = { page: 1 };
-              if (PARAMS?.status) query.status = PARAMS?.status;
-              if (PARAMS?.isActive) query.isActive = PARAMS?.isActive;
               setPerPage(e.target.value);
               setCurrentPage(1);
               router.push({

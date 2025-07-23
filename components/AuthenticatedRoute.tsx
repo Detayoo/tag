@@ -18,7 +18,7 @@ export const AuthenticatedRoute = (
     if (user) {
       return <Component {...props} />;
     } else {
-      Router.push("/");
+      Router.push("/login");
     }
   };
 };
