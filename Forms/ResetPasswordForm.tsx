@@ -2,8 +2,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import React, { useEffect } from "react";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { loginSchema, resetPasswordSchema } from "@/utils/validators";
+import { useRouter, useSearchParams } from "next/navigation";
+import { resetPasswordSchema } from "@/utils/validators";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -11,9 +11,9 @@ import {
   handleNoAlphabetInput,
   toastMessage,
 } from "@/utils/helpers";
-import { PasswordField, TextField } from "@/components/TextField";
-import Link from "next/link";
+import { PasswordField } from "@/components/TextField";
 import { Button } from "@/components/Button";
+import { resetPasswordFn } from "@/services/queries/auth";
 
 const formSchema = z.object({
   email: z.string("Email is required"),
@@ -26,7 +26,9 @@ type FormData = z.infer<typeof formSchema>;
 
 export const ResetPasswordForm = () => {
   const Router = useRouter();
-  const { setAuthUser, user, setToken } = useAuth();
+  const params = useSearchParams();
+  const email = params.get("email");
+  const { user } = useAuth();
 
   const {
     register,
@@ -44,33 +46,24 @@ export const ResetPasswordForm = () => {
 
   const values = watch();
 
-  //   const { isPending, mutateAsync } = useMutation({
-  //     mutationFn: loginFn,
-  //     onSuccess: (data) => {
-  //       if (data?.data?.user?.role !== "admin") {
-  //         toastMessage("error", "You are not eligible to view this portal");
-  //         return;
-  //       }
-  //       setAuthUser(data?.data?.user);
-  //       setToken(data?.data?.token);
-  //       if (data?.data?.user?.isVerified) {
-  //         toastMessage("success", "Login successful");
-  //         Router.push("/home");
-  //       } else Router.push(`/verification?email=${data?.data?.user?.email}`);
-  //     },
-  //     onError: (error) => {
-  //       toastMessage("error", extractError(error));
-  //     },
-  //   });
+  const { isPending, mutateAsync } = useMutation({
+    mutationFn: resetPasswordFn,
+    onSuccess: (data) => {
+      toastMessage("success", data?.message);
+    },
+    onError: (error) => {
+      toastMessage("error", extractError(error));
+    },
+  });
 
   const onSubmit = async () => {
-    Router.push("/dashboard");
-    //   try {
-    //     await mutateAsync({
-    //       email: values?.email,
-    //       password: values?.password,
-    //     });
-    //   } catch (error) {}
+    try {
+      await mutateAsync({
+        otp: values?.code,
+        email: `${email}`,
+        password: values?.password,
+      });
+    } catch (error) {}
   };
 
   useEffect(() => {
@@ -112,19 +105,12 @@ export const ResetPasswordForm = () => {
           placeholder="Confirm Password"
           label="Confirm New Password"
         />
-        <Link
-          href="/forgot-password"
-          className="-mt-6 text-sm underline text-primary ml-auto"
-        >
-          Forgot Password?
-        </Link>
 
-        <Button type="submit" title="Proceed" />
-        <button
+        <Button
           type="submit"
-          title="Proceed"
-          //   disabled={!isValid || isPending}
-          //   loading={isPending}
+          disabled={!isValid || isPending}
+          title={`Proceed`}
+          loading={isPending}
         />
       </form>
     </div>

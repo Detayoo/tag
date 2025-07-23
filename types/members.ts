@@ -26,3 +26,8 @@ export type ManageMember = {
   userId: string;
   status: "SUSPENDED" | "ENABLED";
 };
+
+export type BulkTags = {
+  ids: string[];
+  batchReference: string;
+};

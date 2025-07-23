@@ -5,7 +5,7 @@ import { useAuth } from "@/contexts";
 export const Header = ({ title }: { title: string }) => {
   const { user } = useAuth();
   return (
-    <div className="w-full flex items-center justify-between px-6 py-3 bg-primary-white sticky top-0 left-0 z-[2] border-border border-b-[1px]">
+    <div className="w-full flex items-center justify-between px-6 py-3 bg-white sticky top-0 left-0 z-[2] border-border border-b-[1px]">
       <p className="text-[18px]">{title}</p>
 
       <div className="py-[6px] px-[12px] flex gap-x-[30px] border border-border rounded-[10px]">

@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import Image from "next/image";
 import { format } from "date-fns";
-
 import { ModalContainer } from "@/components/ModalContainer";
 import { SectorTag } from "@/types";
 import { formatDate } from "@/utils";
@@ -107,7 +106,7 @@ export const TagDetails = ({
         } fast_animation overflow-y-auto`}
       >
         <div className="px-6 pb-7 border-b border-b-[#EBEBEB] flex justify-between items-center">
-          <p className="text-[20px] 2xs:text-base font-geist-medium">
+          <p className="text-[20px] 2xs:text-base font-onest-medium">
             Tag Details
           </p>
           <Image
