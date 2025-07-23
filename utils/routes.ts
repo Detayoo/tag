@@ -11,11 +11,11 @@ export const OPRA_ROUTES = [
     icon: "/icons/nav/managers.svg",
   },
 
-  {
-    name: "Vehicle Tags",
-    url: "/tags",
-    icon: "/icons/nav/tags.svg",
-  },
+  //   {
+  //     name: "Vehicle Tags",
+  //     url: "/tags",
+  //     icon: "/icons/nav/tags.svg",
+  //   },
 
   {
     name: "Team",

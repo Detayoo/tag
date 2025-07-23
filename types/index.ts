@@ -13,4 +13,5 @@ export type PaginationType = {
 export type BareResponse = {
   status: boolean;
   message: string;
+  messages: string;
 };

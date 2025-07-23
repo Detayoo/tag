@@ -66,28 +66,56 @@ export const getData = async <T = any>(
   }
 };
 
+// export const postData = async <T = any>(
+//   endpoint: string,
+//   payload?: Record<string, any> | null,
+//   authenticated: boolean = true
+// ): Promise<T> => {
+//   try {
+//     if (authenticated) {
+//       if (payload) {
+//         const { data } = await authenticatedApi().post<T>(endpoint, payload);
+//         return data;
+//       } else {
+//         const { data } = await authenticatedApi().post<T>(endpoint);
+//         return data;
+//       }
+//     } else {
+//       if (payload) {
+//         const { data } = await baseApi.post<T>(endpoint, payload);
+//         return data;
+//       } else {
+//         const { data } = await baseApi.post<T>(endpoint);
+//         return data;
+//       }
+//     }
+//   } catch (error: any) {
+//     const message =
+//       error?.response?.data?.message ||
+//       error?.message ||
+//       "Something went wrong";
+
+//     throw new Error(message);
+//   }
+// };
+
 export const postData = async <T = any>(
   endpoint: string,
-  payload?: Record<string, any> | null,
-  authenticated: boolean = true
+  payload?: Record<string, any> | FormData | null,
+  authenticated: boolean = true,
+  isFormData: boolean = false
 ): Promise<T> => {
   try {
-    if (authenticated) {
-      if (payload) {
-        const { data } = await authenticatedApi().post<T>(endpoint, payload);
-        return data;
-      } else {
-        const { data } = await authenticatedApi().post<T>(endpoint);
-        return data;
-      }
+    const apiClient = authenticated ? authenticatedApi() : baseApi;
+    if (payload) {
+      const config = isFormData
+        ? { headers: { "Content-Type": "multipart/form-data" } }
+        : {};
+      const { data } = await apiClient.post<T>(endpoint, payload, config);
+      return data;
     } else {
-      if (payload) {
-        const { data } = await baseApi.post<T>(endpoint, payload);
-        return data;
-      } else {
-        const { data } = await baseApi.post<T>(endpoint);
-        return data;
-      }
+      const { data } = await apiClient.post<T>(endpoint);
+      return data;
     }
   } catch (error: any) {
     const message =
@@ -98,6 +126,7 @@ export const postData = async <T = any>(
     throw new Error(message);
   }
 };
+
 export const patchData = async <T = any>(
   endpoint: string,
   payload?: Record<string, any> | null

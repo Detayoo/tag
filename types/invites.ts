@@ -8,6 +8,18 @@ export type CreateInviteType = {
   sectorId?: string;
 };
 
+export type CreateTagProfileType = {
+  name: string;
+  category: string;
+  address: string;
+  sectorId: string;
+  carMake: string;
+  model: string;
+  registrationNumber: string;
+  carRegisteredName: string;
+  tagNumber: string;
+};
+
 export type Invite = {
   id: string;
   firstName: string;

@@ -1,19 +1,22 @@
 import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-
-import { extractError, inviteSchema, toastMessage } from "@/utils";
+import { useMutation } from "@tanstack/react-query";
+import { createTagSchema, extractError, toastMessage } from "@/utils";
 import { TextField, SelectField, Button, ModalContainer } from "@/components";
-import { createInviteFn, getAllSectorsFn } from "@/services";
 import { SelectItem } from "@/components/ui/select";
+import { createTagProfileFn } from "@/services/queries/sectors";
 
 export const CreateNewTag = ({
   showModal,
   closeModal,
+  sectorId,
+  refetch,
 }: {
   showModal: boolean;
   closeModal: () => void;
+  refetch: () => void;
+  sectorId: string;
 }) => {
   const {
     register,
@@ -21,22 +24,18 @@ export const CreateNewTag = ({
     watch,
     handleSubmit,
     control,
+    reset,
   } = useForm({
-    resolver: zodResolver(inviteSchema),
+    resolver: zodResolver(createTagSchema),
   });
   const values = watch();
-  const queryClient = useQueryClient();
-
-  const { data: sectors } = useQuery({
-    queryKey: ["sectors"],
-    queryFn: getAllSectorsFn,
-  });
 
   const { isPending, mutateAsync } = useMutation({
-    mutationFn: createInviteFn,
-    onSuccess: (data) => {
-      toastMessage("success", data?.message);
-      queryClient.invalidateQueries({ queryKey: ["invites"] });
+    mutationFn: createTagProfileFn,
+    onSuccess: () => {
+      toastMessage("success", "Created Successfully");
+      reset();
+      refetch();
       closeModal();
     },
     onError: (error) => {
@@ -47,11 +46,15 @@ export const CreateNewTag = ({
   const onSubmit = async () => {
     try {
       await mutateAsync({
-        email: values.email,
-        role: values.role,
-        firstName: values.firstName,
-        lastName: values.lastName,
-        sectorId: values.sectorId,
+        name: values.name,
+        category: values.category,
+        address: values.address,
+        carMake: values.carMake,
+        model: values.model,
+        registrationNumber: values?.registrationNumber,
+        carRegisteredName: values?.carRegisteredName,
+        tagNumber: values?.tagNumber,
+        sectorId,
       });
     } catch (error) {}
   };
@@ -65,8 +68,8 @@ export const CreateNewTag = ({
       >
         <div className="flex justify-between items-center pb-5 border-b border-b-[#ccc]">
           <div className="flex flex-col gap-y-1">
-            <p className="text-lg font-[600]">Invite User</p>
-            <p className="text-sm">Invite a new user to the platform.</p>
+            <p className="text-lg font-[600]">Add New Tag</p>
+            <p className="text-sm">Add a single tag</p>
           </div>
           <Image
             src="/icons/close-modal.svg"
@@ -82,61 +85,69 @@ export const CreateNewTag = ({
           className="w-full flex flex-col gap-y-8 mt-7"
         >
           <TextField
-            label="First Name"
-            {...register("firstName")}
-            error={errors?.firstName?.message as string}
-            placeholder="Enter first name"
+            label="Name"
+            {...register("name")}
+            error={errors?.name?.message as string}
+            placeholder="Enter name"
           />
           <TextField
-            label="Last Name"
-            {...register("lastName")}
-            error={errors?.lastName?.message as string}
-            placeholder="Enter last name"
+            label="Address"
+            {...register("address")}
+            error={errors?.address?.message as string}
+            placeholder="Enter address"
           />
           <TextField
-            label="Email Address"
-            {...register("email")}
-            error={errors?.email?.message as string}
-            placeholder="Enter email"
+            label="Car Make"
+            {...register("carMake")}
+            error={errors?.carMake?.message as string}
+            placeholder="Enter car make"
           />
+
+          <TextField
+            label="Model"
+            {...register("model")}
+            error={errors?.model?.message as string}
+            placeholder="Enter car make"
+          />
+
+          <TextField
+            label="Registration Number"
+            {...register("registrationNumber")}
+            error={errors?.registrationNumber?.message as string}
+            placeholder="Enter Registration Number"
+          />
+
+          <TextField
+            label="Car Registered Name"
+            {...register("carRegisteredName")}
+            error={errors?.carRegisteredName?.message as string}
+            placeholder="Enter Car Registered Name"
+          />
+
+          <TextField
+            label="Tag Number"
+            {...register("tagNumber")}
+            error={errors?.tagNumber?.message as string}
+            placeholder="Enter Tag Number"
+          />
+
           <Controller
-            name="role"
+            name="category"
             control={control}
             render={({ field }) => (
               <SelectField
-                label="Role"
-                error={errors?.role?.message as string}
-                placeholder="Select role"
+                label="Category"
+                error={errors?.category?.message as string}
+                placeholder="Select category"
                 value={field.value}
                 onChange={field.onChange}
               >
-                <SelectItem value="opra">Opra</SelectItem>
-                <SelectItem value="sector_controller">
-                  Sector Controller
-                </SelectItem>
+                <SelectItem value="non-residential">Non Residential</SelectItem>
+                <SelectItem value="residential">Residential</SelectItem>
               </SelectField>
             )}
           />
 
-          <Controller
-            name="sectorId"
-            control={control}
-            render={({ field }) => (
-              <SelectField
-                label="Sector"
-                error={errors?.sectorId?.message as string}
-                placeholder="Select sector"
-                value={field.value}
-                onChange={field.onChange}
-              >
-                {sectors?.data?.map((s) => (
-                  <SelectItem key={s.id} value={s.id}>
-                    {s.name}
-                  </SelectItem>
-                ))}
-              </SelectField>
-            )}
-          />
           <Button
             title="Submit"
             type="submit"

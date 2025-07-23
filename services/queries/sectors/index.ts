@@ -1,4 +1,5 @@
-import { getData } from "@/services";
+import { deleteData, getData, patchData, postData } from "@/services";
+import { BareResponse, BulkTags, CreateTagProfileType } from "@/types";
 
 export const getStatusFn = () => {
   return getData("/sector");
@@ -22,12 +23,30 @@ export const getSectorFn = ({
   return getData("/tag/sector", params);
 };
 
+export const getParsedReferenceFn = ({
+  page,
+  size,
+  batchReference,
+}: {
+  page: number;
+  size: number;
+  batchReference?: string;
+}) => {
+  const params: any = {};
+
+  if (page) params.page = page;
+  if (size) params.size = size;
+  if (batchReference) params.batchReference = batchReference;
+
+  return getData("/tag/upload", params);
+};
+
 export const getSectorDetailFn = ({
   tagNumber,
   registrationNumber,
 }: {
-  tagNumber: string;
-  registrationNumber: number;
+  tagNumber?: string;
+  registrationNumber?: number;
 }) => {
   const params: any = {};
 
@@ -35,4 +54,24 @@ export const getSectorDetailFn = ({
   if (registrationNumber) params.registrationNumber = registrationNumber;
 
   return getData("/tag", params);
+};
+
+export const deleteTagFn = (id: string) => {
+  return deleteData<BareResponse>("/tag", { id });
+};
+
+export const deleteBatchTagFn = (payload: BulkTags) => {
+  return deleteData<BareResponse>("/tag/upload", payload);
+};
+
+export const approveBatchTagFn = (payload: BulkTags) => {
+  return patchData<BareResponse>("/tag/upload", payload);
+};
+
+export const createTagProfileFn = (payload: CreateTagProfileType) => {
+  return postData<BareResponse>("/tag", payload);
+};
+
+export const createBulkTagFn = (formData: FormData) => {
+  return postData("/tag/upload", formData, true, true);
 };

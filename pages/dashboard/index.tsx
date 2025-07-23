@@ -6,7 +6,6 @@ import { getStatusFn } from "@/services/queries/sectors";
 import { useQueries } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -24,20 +23,19 @@ const Dashboard = () => {
 
   const renderSector = () => {
     if (sectorList?.isFetching) {
-      return <BigLoader />;
+      return <BigLoader message="Loading... please wait" />;
     }
 
     if (sectorList?.isError) {
       return (
         <FetchError
           refetch={() => sectorList?.refetch()}
-          errorCode={403}
           message="Error Fetching Sector"
         />
       );
     }
 
-    if (list.length === 0) {
+    if (list?.length === 0) {
       return <EmptyList message1="No Sector Found" />;
     }
 
@@ -58,11 +56,6 @@ const Dashboard = () => {
             <div className="text-center mt-[5px] mb-[10px]">
               <h3 className="text-[18px] font-[600]">{each?.name}</h3>
             </div>
-
-            {/* <div className="mt-[10px] mb-[20px] flex justify-center gap-[5px]">
-          <p className="font-[600]">Manager:</p>
-          <p>Babatunde Omidina</p>
-        </div> */}
 
             <Link
               href={`/dashboard/${each?.id}`}
