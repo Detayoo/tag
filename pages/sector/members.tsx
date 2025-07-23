@@ -139,7 +139,7 @@ const MembersPage = () => {
   return (
     <DashboardLayout title="Members">
       <Title name="Members" description="View all members" />
-      <div className="mt-5 bg-white py-5 rounded-[10px]">
+      <div className="mt-5 bg-white rounded-[10px]">
         <div className={`mt-2 w-full overflow-x-auto`}>
           <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] uppercase">
             <p className="w-[10%] pl-2">name</p>
