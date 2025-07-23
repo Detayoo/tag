@@ -1,6 +1,6 @@
 import { BareResponse, ChangePassword } from "@/types";
-import { patchData } from "@/services";
+import { postData } from "@/services";
 
 export const changePasswordFn = (payload: ChangePassword) => {
-  return patchData<BareResponse>("/user/change-password", payload);
+  return postData<BareResponse>("/user/change-password", payload);
 };

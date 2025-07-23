@@ -1,17 +1,17 @@
 import Image from "next/image";
-import React from "react";
 import { usePathname } from "next/navigation";
-import { OPRA_ROUTES, MERCHANT_ROUTES } from "@/utils/routes";
 import Link from "next/link";
+import { useRouter } from "next/router";
+
+import { OPRA_ROUTES, MERCHANT_ROUTES } from "@/utils/routes";
 import { useAuth } from "@/contexts";
 
-// import { SIDEBAR_ROUTES } from "@/utils";
-
 export const Sidebar = () => {
+  const router = useRouter();
   const pathname = usePathname();
-  const {user} = useAuth()
-
-  const SIDEBAR_ROUTES =  user?.role?.toLowerCase() === 'opra' ? OPRA_ROUTES : MERCHANT_ROUTES
+  const { user, logout } = useAuth();
+  const SIDEBAR_ROUTES =
+    user?.role?.toLowerCase() === "opra" ? OPRA_ROUTES : MERCHANT_ROUTES;
 
   const activeLink = (link: string) => {
     if (pathname?.startsWith(link)) {
@@ -21,7 +21,7 @@ export const Sidebar = () => {
   };
 
   return (
-    <div className="w-[280px] bg-[#f3f4f8] border-r border-border h-screen p-[20px]">
+    <div className="md:block hidden w-[280px] bg-[#f3f4f8] border-r border-border h-screen p-[20px]">
       <div className="bg-white p-[10px] rounded-[5px] flex">
         {/* <Image width={40} height={40} src={} alt="" /> */}
         <h3 className="font-[600]">Title</h3>
@@ -57,6 +57,17 @@ export const Sidebar = () => {
             </Link>
           ))}
         </div>
+        <button
+          type="button"
+          className="p-[10px] flex  items-center gap-[10px] mt-[10px] border border-transparent cursor-pointer"
+          onClick={() => {
+            logout();
+            router.push("/login");
+          }}
+        >
+          <Image src="/icons/logout.svg" width={24} height={24} alt="logout" />
+          <p className="text-[14px]">Logout</p>
+        </button>
       </div>
     </div>
   );

@@ -12,6 +12,7 @@ import React, { useState } from "react";
 // import { useForm } from "react-hook-form";
 // import { zodResolver } from "@hookform/resolvers/zod";
 import { CreateNewBulkTags } from "@/modals/CreateBulktags";
+import { SectorTag } from "@/types";
 
 const SectionManagers = () => {
   const Router = useRouter();
@@ -20,11 +21,12 @@ const SectionManagers = () => {
   const [perPage, setPerPage] = useState(50);
   const [itemOffset, setItemOffset] = useState(0);
   const [showModal, setShowModal] = useState(false);
-  const [tagNumber, setTagNumber] = useState("");
-  const [regNumber, setRegNumber] = useState("");
+  //   const [tagNumber, setTagNumber] = useState("");
+  //   const [regNumber, setRegNumber] = useState("");
   const [showDrop, setShowDrop] = useState("");
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showCreateBulk, setShowCreateBulk] = useState(false);
+  const [selectedTag, setSelectedTag] = useState<SectorTag | null>(null);
 
   const [sectorList] = useQueries({
     queries: [
@@ -48,7 +50,8 @@ const SectionManagers = () => {
     onSuccess: (data) => {
       toastMessage("success", data?.messages);
       setShowDrop("");
-      setTagNumber("");
+      //   setTagNumber("");
+      setSelectedTag(null);
       setShowDrop("");
       sectorList?.refetch();
     },
@@ -136,14 +139,16 @@ const SectionManagers = () => {
                   <div className="absolute right-0 w-[200px] bg-white z-100 flex gap-y-[20px] flex-col rounded-[5px] p-[10px] bottom-0 shadow-md">
                     <button
                       onMouseOver={() => {
-                        setTagNumber(each?.tagNumber);
-                        setRegNumber(each?.registrationNumber);
+                        // setTagNumber(each?.tagNumber);
+                        // setRegNumber(each?.registrationNumber);
+                        setSelectedTag(each);
                       }}
                       onClick={() => {
-                        setTagNumber(each?.tagNumber);
+                        // setTagNumber(each?.tagNumber);
                         setShowDrop("");
-                        setRegNumber(each?.registrationNumber);
+                        // setRegNumber(each?.registrationNumber);
                         setShowModal(true);
+                        setSelectedTag(each);
                       }}
                       className="flex cursor-ponter items-center gap-[10px]"
                     >
@@ -251,10 +256,11 @@ const SectionManagers = () => {
         </div>
       </div>
       <TagDetails
-        registrationNumber={regNumber}
+        tag={selectedTag}
+        // registrationNumber={regNumber}
         showModal={showModal}
         closeModal={() => setShowModal(false)}
-        tagNumber={tagNumber}
+        // tagNumber={tagNumber}
       />
 
       <CreateNewTag

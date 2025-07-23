@@ -84,8 +84,9 @@
   --color-pending-bg: var(--pending-bg);
   --color-disabled-bg: var(--disabled-bg);
   --color-table-header: #fab9000d;
-  --font-geist: "geist-bold";
   --font-geist: "geist-regular";
+  --font-geist-medium: "geist-medium";
+  --font-geist-bold: "geist-bold";
   --font-geist-semibold: "geist-semibold";
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

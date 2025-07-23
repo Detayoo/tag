@@ -2,7 +2,7 @@ import { string, z } from "zod";
 
 export const loginSchema = z.object({
   email: string().nonempty({ message: "Email is required" }),
-  password: string().min(6).nonempty({ message: "Password is required" }),
+  password: string().min(6, { message: "Password must be at least 6 characters" }).nonempty({ message: "Password is required" }),
 });
 
 export const forgotPasswordSchema = z.object({

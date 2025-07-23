@@ -1,130 +1,100 @@
-import { FetchError, ModalContainer } from "@/components";
-import { BigLoader } from "@/components/Loader";
-import { getSectorDetailFn } from "@/services/queries/sectors";
-import { useQueries } from "@tanstack/react-query";
-import { format } from "date-fns";
+import { ReactNode } from "react";
 import Image from "next/image";
-import React from "react";
+import { format } from "date-fns";
+
+import { ModalContainer } from "@/components/ModalContainer";
+import { SectorTag } from "@/types";
+import { formatDate } from "@/utils";
+
+const ListItem = ({
+  name,
+  value,
+  valueClassName,
+}: {
+  name: string;
+  value: string | ReactNode;
+  valueClassName?: string;
+}) => {
+  return (
+    <div className="border-b border-b-[#EBEBEB] py-4 flex justify-between items-start">
+      <p className="text-sm max-w-[30%]">{name}</p>
+      <p
+        className={`flex flex-col items-end gap-y-3 text-sm font-onest-medium max-w-[60%] ${valueClassName}`}
+      >
+        {value}
+      </p>
+    </div>
+  );
+};
 
 export const TagDetails = ({
   showModal,
   closeModal,
-  tagNumber,
-  registrationNumber,
+  tag,
 }: {
   showModal: boolean;
   closeModal: () => void;
-  tagNumber: string;
-  registrationNumber: any;
+  tag: SectorTag | null;
 }) => {
-  const [sectorDetails] = useQueries({
-    queries: [
-      {
-        queryFn: () =>
-          getSectorDetailFn({
-            tagNumber,
-            registrationNumber,
-          }),
-        queryKey: ["details"],
-        enabled: !!showModal,
-      },
-    ],
-  });
-
-  const info = sectorDetails?.data?.data;
-
   const renderBody = () => {
-    if (sectorDetails?.isFetching) {
-      return <BigLoader />;
-    }
-
-    if (sectorDetails?.isError) {
-      return (
-        <FetchError
-          refetch={() => sectorDetails?.refetch()}
-          message="Error Fetching Sector"
-        />
-      );
-    }
-
     return (
-      <div className="p-[20px]">
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Name</p>
-          <p className="text-[14px] font-medium">{info?.name || "_"}</p>
-        </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Car Make</p>
-          <p className="text-[14px] font-medium">{info?.carMake || "_"}</p>
-        </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Car Model</p>
-          <p className="text-[14px] font-medium">{info?.model || "_"}</p>
-        </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Car Registered Name</p>
-          <p className="text-[14px] font-medium">
-            {info?.carRegisteredName || "_"}
+      <div className="overflow-y-auto flex-1 px-6 py-6">
+        <div className="border-b border-b-[#eeeeee] py-4 flex justify-between items-center">
+          <p className="text-sm">Status</p>
+          <p
+            className={`text-[14px] font-onest-medium capitalize ${tag?.status?.toLowerCase()}`}
+          >
+            {tag?.status?.toLowerCase()}
           </p>
         </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Registration Number</p>
-          <p className="text-[14px] font-medium">
-            {info?.registrationNumber || "_"}
-          </p>
-        </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Category</p>
-          <p className="text-[14px] capitalize font-medium">
-            {info?.category ? info?.category.replace(/-/g, " ") : "_"}
-          </p>
-        </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Type</p>
-          <p className="text-[14px] capitalize font-medium">
-            {info?.type ? info?.type.replace(/-/g, " ") : "_"}
-          </p>
-        </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Tag Number</p>
-          <p className="text-[14px] font-medium">{info?.tagNumber || "_"}</p>
-        </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Address</p>
-          <p className="text-[14px] font-medium">{info?.address || "_"}</p>
-        </div>
-
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D]  text-[14px]">Status</p>
-          <div className="flex gap-[10px] items-center">
-            <p
-              className={`  ${
-                info?.status === "paid" ? "bg-[#00A144]" : "bg-[#C60707]"
-              } py-2 px-4 capitalize text-white rounded`}
-            >
-              {info?.status || "_"}
-            </p>
+        <div className="border-b border-b-[#EEEEEE] py-4 flex justify-between items-start">
+          <p className="text-sm">Date and Time</p>
+          <div className="flex flex-col items-end gap-y-3 text-sm font-onest-medium">
+            <span>
+              {tag?.createdAt
+                ? format(new Date(tag?.createdAt), "do MMMM yyyy")
+                : "N/A"}
+            </span>
+            <span className="">
+              {tag?.createdAt ? format(new Date(tag?.createdAt), "p") : ""}
+            </span>
           </div>
         </div>
 
-        <div className="flex justify-between mb-7 pb-4 border-b border-b-faint-gray">
-          <p className="text-[#6D6D6D] text-[14px]">Next Renewal Due</p>
-          <div className=" flex flex-col gap-y-[11px] text-right">
-            <p className="font-semibold">
-              {info?.nextRenewalDue
-                ? format(info?.nextRenewalDue || "", "dd-MM-yyyy")
-                : "-"}
-            </p>
-          </div>
-        </div>
+        <ListItem name="Name" value={tag?.name ?? "-"} />
+
+        <ListItem name="Tag Number" value={tag?.tagNumber ?? "-"} />
+
+        <ListItem
+          name="Registration Number"
+          value={tag?.registrationNumber ?? "-"}
+        />
+
+        <ListItem name="Address" value={tag?.address ?? "-"} />
+
+        <ListItem
+          name="Car Make"
+          value={tag?.carMake}
+          valueClassName="text-right capitalize"
+        />
+
+        <ListItem
+          name="Car Registered Name"
+          value={tag?.carRegisteredName ?? "-"}
+        />
+
+        <ListItem name="Car Model" value={tag?.model ?? "-"} />
+
+        <ListItem name="Category" value={tag?.category ?? "-"} />
+
+        <ListItem name="Type" value={tag?.type ?? "-"} />
+
+        <ListItem name="Address" value={tag?.address ?? "-"} />
+
+        <ListItem
+          name="Renewal Date"
+          value={tag?.nextRenewalDue ? formatDate(tag?.nextRenewalDue) : "-"}
+        />
       </div>
     );
   };
