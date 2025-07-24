@@ -18,3 +18,16 @@ export const decrypt = (text: string) => {
     window.location.replace("/login");
   }
 };
+
+export const formatNumber = (text: any): string => {
+  const dotted = text?.toString()?.includes(".");
+
+  if (dotted) {
+    return Intl.NumberFormat("NGN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(Number(text));
+  }
+
+  return Intl.NumberFormat("NGN").format(Number(text));
+};

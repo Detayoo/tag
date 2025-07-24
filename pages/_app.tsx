@@ -13,6 +13,12 @@ const queryClient = new QueryClient({
   },
 });
 
+declare global {
+  interface Window {
+    PayWithMonieswitch: { checkout: any };
+  }
+}
+
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <AuthProvider>

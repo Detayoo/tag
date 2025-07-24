@@ -43,6 +43,12 @@ export const MERCHANT_ROUTES = [
   },
 
   {
+    name: "Payments",
+    url: "/sector/payments",
+    icon: "/icons/nav/money.svg",
+  },
+
+  {
     name: "Settings",
     url: "/sector/settings",
     icon: "/icons/nav/cog.svg",

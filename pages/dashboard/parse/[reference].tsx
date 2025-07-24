@@ -298,25 +298,6 @@ const TagReference = () => {
             </div>
           </div>
         </div>
-        {/* <TagDetails
-          registrationNumber={regNumber}
-          showModal={showModal}
-          closeModal={() => setShowModal(false)}
-          tagNumber={tagNumber}
-        />
-
-        <CreateNewTag
-          refetch={sectorList?.refetch}
-          sectorId={`${params?.id}`}
-          showModal={showCreateModal}
-          closeModal={() => setShowCreateModal(false)}
-        />
-
-        <CreateNewBulkTags
-          sectorId={`${params?.id}`}
-          closeModal={() => setShowCreateBulk(false)}
-          showModal={showCreateBulk}
-        /> */}
       </div>
     </div>
   );

@@ -257,10 +257,8 @@ const SectionManagers = () => {
       </div>
       <TagDetails
         tag={selectedTag}
-        // registrationNumber={regNumber}
         showModal={showModal}
         closeModal={() => setShowModal(false)}
-        // tagNumber={tagNumber}
       />
 
       <CreateNewTag
