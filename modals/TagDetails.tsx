@@ -41,11 +41,14 @@ export const TagDetails = ({
       <div className="overflow-y-auto flex-1 px-6 py-6">
         <div className="border-b border-b-[#eeeeee] py-4 flex justify-between items-center">
           <p className="text-sm">Status</p>
-          <p
-            className={`text-[14px] font-onest-medium capitalize ${tag?.status?.toLowerCase()}`}
+
+          <div
+            className={`px-[25px] py-[7px] text-white capitalize rounded-[5px] ${
+              tag?.status === "unpaid" ? "bg-red-700" : "bg-green-700"
+            } `}
           >
             {tag?.status?.toLowerCase()}
-          </p>
+          </div>
         </div>
         <div className="border-b border-b-[#EEEEEE] py-4 flex justify-between items-start">
           <p className="text-sm">Date and Time</p>
@@ -96,8 +99,6 @@ export const TagDetails = ({
           value={tag?.type?.replaceAll("-", " ") ?? "-"}
           valueClassName="text-right capitalize"
         />
-
-        <ListItem name="Address" value={tag?.address ?? "-"} />
 
         <ListItem
           name="Renewal Date"

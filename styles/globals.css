@@ -69,7 +69,7 @@
   --breakpoint-xs: 28rem; /* 400 */
   --breakpoint-2xs: 40rem; /*640 */
   --breakpoint-sm: 45rem; /* 720 */
-  --breakpoint-md: 64rem; /*1024*/
+  --breakpoint-md: 65rem; /*1024*/
   --breakpoint-lg: 80rem; /*1280*/
   --breakpoint-xl: 105rem; /*1680*/
   --breakpoint-xxl: 200rem;
@@ -141,7 +141,7 @@
   }
 
   .width-layout {
-    @apply mx-auto w-[1400px] max-xl:w-full max-xl:px-[80px];
+    @apply mx-auto w-[1400px] max-xl:w-full max-xl:px-[80px] max-md:px-[40px] max-sm:px-[20px];
   }
 }
 
