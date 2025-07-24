@@ -13,7 +13,7 @@ export const Header = ({ title }: { title: string }) => {
 
       <div className="py-[6px] px-[12px] flex gap-x-[30px] border border-border rounded-[10px]">
         <div className="flex items-center gap-[10px]">
-          <div className="w-[45px] h-[45px] flex justify-center items-center rounded-[50%] bg-primary/70">
+          <div className="w-[45px] h-[45px] flex justify-center items-center rounded-[50%] bg-primary">
             <h3 className="text-[18px] font-geist-medium text-white">
               {user?.name?.charAt(0)?.toUpperCase()}
             </h3>

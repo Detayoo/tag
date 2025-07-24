@@ -37,10 +37,10 @@
   --success-text: #27ae60;
   --error-bg: #fff2f2;
   --error-text: #d22424;
-  --pending-text: #ff7a00;
+  --pending-text: #0d1430;
   --pending-bg: #fff5ec;
   --disabled-bg: #efefef4d;
-  --primary-yellow: #fb9701;
+  --primary-yellow: #0d1430;
   --auth-bg: url("/images/bg.webp");
   --sidebar-background: #f3f4f8;
 }
@@ -72,6 +72,7 @@
   --breakpoint-md: 64rem; /*1024*/
   --breakpoint-lg: 80rem; /*1280*/
   --breakpoint-xl: 105rem; /*1680*/
+  --breakpoint-xxl: 200rem;
   --color-primary: var(--primary-yellow);
   --color-default-black: #00042d;
   --color-grey: #f6f6f6;
@@ -83,7 +84,7 @@
   --color-pending-text: var(--pending-text);
   --color-pending-bg: var(--pending-bg);
   --color-disabled-bg: var(--disabled-bg);
-  --color-table-header: #fab9000d;
+  --color-table-header: #0d14300d;
   --font-geist: "geist-regular";
   --font-geist-medium: "geist-medium";
   --font-geist-bold: "geist-bold";
@@ -138,11 +139,22 @@
   .hide__scrollbar::-webkit-scrollbar {
     @apply hidden;
   }
+
+  .width-layout {
+    @apply mx-auto w-[1400px] max-xl:w-full max-xl:px-[80px];
+  }
 }
 
 .background-auth {
-  background-image: url("/images/bg.webp");
+  background-image: url("/images/background2.webp");
   background-position: center;
+  background-size: cover;
+}
+
+.background-main {
+  background-image: url("/images/background2.webp");
+  background-position: center;
+  background-size: cover;
 }
 
 input:-webkit-autofill,

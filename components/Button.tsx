@@ -31,7 +31,7 @@ const Button = ({
   return (
     <button
       disabled={disabled}
-      className={`h-12 w-full bg-primary text-default-black text-sm rounded-[5px] cursor-pointer ${className} ${
+      className={`h-12 w-full bg-primary text-white text-sm rounded-[5px] cursor-pointer ${className} ${
         disabled && "opacity-50"
       }`}
       {...rest}

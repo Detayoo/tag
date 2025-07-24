@@ -4,10 +4,11 @@ import { useRouter } from "next/router";
 import { Title } from "@/components/Title";
 import { ProfileTab } from "@/components/ProfileTab";
 import { ChangePasswordTab } from "@/components/ChangePassword";
+import { PaymentsSettings } from "@/components/PaymentsSettings";
 
 const SettingsAdmin = () => {
   const router = useRouter();
-  const TAB_KEYS = ["profile", "password"] as const;
+  const TAB_KEYS = ["profile", "password", "payments"] as const;
   const initialTab =
     typeof router.query.tab === "string" &&
     TAB_KEYS.includes(router.query.tab as any)
@@ -65,9 +66,22 @@ const SettingsAdmin = () => {
           >
             Change Password
           </button>
+
+          <button
+            className={`px-4 py-2 font-medium border-b-2 transition-colors cursor-pointer ${
+              activeTab === "payments"
+                ? "border-primary text-primary"
+                : "border-transparent"
+            }`}
+            onClick={() => handleTabChange("payments")}
+            type="button"
+          >
+            Payments Settings
+          </button>
         </div>
         {activeTab === "profile" && <ProfileTab />}
         {activeTab === "password" && <ChangePasswordTab />}
+        {activeTab === "payments" && <PaymentsSettings />}
       </div>
     </DashboardLayout>
   );

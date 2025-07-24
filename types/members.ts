@@ -27,7 +27,17 @@ export type ManageMember = {
   status: "SUSPENDED" | "ENABLED";
 };
 
+export type ChangeFeeType = {
+  type: string;
+  amount: string;
+  description: string;
+};
+
 export type BulkTags = {
   ids: string[];
   batchReference: string;
+};
+
+export type paymentInit = {
+  ids: string[];
 };

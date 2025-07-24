@@ -46,14 +46,14 @@ export const getSectorDetailFn = ({
   registrationNumber,
 }: {
   tagNumber?: string;
-  registrationNumber?: number;
+  registrationNumber?: string;
 }) => {
   const params: any = {};
 
   if (tagNumber) params.tagNumber = tagNumber;
   if (registrationNumber) params.registrationNumber = registrationNumber;
 
-  return getData("/tag", params);
+  return getData("/tag", params, false);
 };
 
 export const deleteTagFn = (id: string) => {

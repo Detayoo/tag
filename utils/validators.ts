@@ -2,7 +2,9 @@ import { string, z } from "zod";
 
 export const loginSchema = z.object({
   email: string().nonempty({ message: "Email is required" }),
-  password: string().min(6, { message: "Password must be at least 6 characters" }).nonempty({ message: "Password is required" }),
+  password: string()
+    .min(6, { message: "Password must be at least 6 characters" })
+    .nonempty({ message: "Password is required" }),
 });
 
 export const forgotPasswordSchema = z.object({
@@ -44,6 +46,13 @@ export const inviteSchema = z
     }
   );
 
+export const searchTag = z.object({
+  tagNumber: string().nonempty({ message: "Enter Tag Number" }),
+  carRegistrationNumber: string().nonempty({
+    message: "Enter Tag Registration Number",
+  }),
+});
+
 export const createTagSchema = z.object({
   name: string().nonempty({
     message: "Name is required",
@@ -65,6 +74,16 @@ export const createTagSchema = z.object({
   }),
   tagNumber: string().nonempty({
     message: "Enter Tag Number",
+  }),
+});
+
+export const createFeeSchema = z.object({
+  amount: string().nonempty({
+    message: "Add Amount",
+  }),
+
+  description: string().nonempty({
+    message: "Add Description",
   }),
 });
 

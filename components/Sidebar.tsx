@@ -4,21 +4,39 @@ import { useRouter } from "next/router";
 
 import { useAuth } from "@/contexts";
 import { MERCHANT_ROUTES, OPRA_ROUTES } from "@/utils/routes";
+import Link from "next/link";
 export const Sidebar = () => {
   const { user, logout } = useAuth();
   const SIDEBAR_ROUTES = user?.role === "opra" ? OPRA_ROUTES : MERCHANT_ROUTES;
 
   const router = useRouter();
-  const currentPath = usePathname();
 
-  const getActiveLink = (path: string) => path === currentPath;
+  const pathname = usePathname();
+
+  const getActiveLink = (link: string) => {
+    if (pathname?.startsWith(link)) {
+      return true;
+    }
+    return false;
+  };
 
   return (
     <div className="w-[280px] shrink-0 bg-white h-screen flex flex-col">
-      <div className="h-[120px] bg-primary/70 flex flex-col justify-center items-center">
-        <p className="text-lg font-onest-medium capitalize bg-white rounded-full w-10 h-10 flex items-center justify-center">
-          {user?.name?.split(" ")[0]?.charAt(0)}
-        </p>
+      <div className="h-[120px] bg-primary flex flex-col justify-center items-center">
+        <div>
+          <Link href="/">
+            <Image
+              width={100}
+              height={100}
+              alt="logo"
+              className="w-[130px] h-auto"
+              src="/icons/logo.svg"
+            />
+          </Link>
+          {/* <p className="text-lg font-onest-medium capitalize mt-3 bg-white rounded-full w-10 h-10 flex items-center justify-center">
+            {user?.name?.split(" ")[0]?.charAt(0)}
+          </p> */}
+        </div>
       </div>
 
       <div className="flex flex-col gap-y-1 py-8 pr-[14px] overflow-y-auto">
@@ -36,11 +54,16 @@ export const Sidebar = () => {
             />
             <div
               className={`flex gap-x-4 items-center h-full flex-1 pl-10 rounded-[5px] ${
-                getActiveLink(route.url) ? "bg-[#FBB90026]" : "bg-transparent"
+                getActiveLink(route.url)
+                  ? "bg-[#0D1430] text-white"
+                  : "bg-transparent text-[#0D1430]"
               } `}
             >
               <Image
-                src={(getActiveLink(route.url) ? route.icon : route.icon) ?? ""}
+                src={
+                  (getActiveLink(route.url) ? route.activeIcon : route.icon) ??
+                  ""
+                }
                 width={24}
                 height={24}
                 alt=""
