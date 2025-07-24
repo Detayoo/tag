@@ -17,15 +17,15 @@ export default function Home() {
 
           <Link
             href="/login"
-            className="bg-white rounded-[5px] text-[14px] px-[25px] py-[10px]"
+            className="bg-white rounded-[5px] text-[14px] px-[25px] py-[10px] max-md:hidden"
           >
             Login
           </Link>
         </div>
 
-        <div className="flex  mt-[80px] justify-between items-center">
-          <div className="w-[50%] text-white">
-            <h1 className="text-[55px] font-[600]">
+        <div className="flex mt-[80px] flex-wrap justify-between gap-y-[40px] items-center">
+          <div className="w-[50%] max-md:w-full text-white">
+            <h1 className="text-[55px] max-sm:text-[32px] font-[600]">
               Verify Car Registration & Tags with Tag Server.
             </h1>
 
@@ -36,12 +36,12 @@ export default function Home() {
 
             <Link
               href="/login"
-              className="bg-white rounded-[5px] text-black text-[14px] px-[35px] py-[10px]"
+              className="bg-white rounded-[5px] text-black text-[14px] px-[35px] py-[10px] max-md:hidden"
             >
               Login
             </Link>
           </div>
-          <div className="w-[45%] bg-[#F7F7F7] rounded-[13px] p-[24px]">
+          <div className="w-[45%] max-md:w-full bg-[#F7F7F7] rounded-[13px] p-[24px] max-sm:p-0">
             <TagForm />
           </div>
         </div>

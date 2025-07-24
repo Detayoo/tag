@@ -34,8 +34,8 @@ export const TagForm = () => {
   };
 
   return (
-    <div className="bg-white p-[30px] rounded-[13px]">
-      <h3 className="text-[#343434] text-[32px] my-5 font-[600]">
+    <div className="bg-white p-[30px] max-sm:p-[20px] rounded-[13px]">
+      <h3 className="text-[#343434] text-[32px] max-sm:text-[26px] my-5 font-[600]">
         Verify your car registration number
       </h3>
       <form

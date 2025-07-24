@@ -58,7 +58,7 @@ export const SearchedTag = ({
 
   const renderBody = () => {
     return (
-      <div className="overflow-y-auto flex-1 px-6 py-6">
+      <div className="overflow-y-auto flex-1 px-6 max-sm:px-2 py-6">
         <div className="border-b border-b-[#eeeeee] py-4 flex justify-between items-center">
           <p className="text-sm">Status</p>
 
@@ -120,8 +120,6 @@ export const SearchedTag = ({
           valueClassName="text-right capitalize"
         />
 
-        <ListItem name="Address" value={tag?.address ?? "-"} />
-
         <ListItem
           name="Renewal Date"
           value={tag?.nextRenewalDue ? formatDate(tag?.nextRenewalDue) : "-"}
@@ -133,7 +131,7 @@ export const SearchedTag = ({
   return (
     <ModalContainer showModal={showModal} closeModal={closeModal}>
       <div
-        className={`relative bg-grey z-[99] w-[35rem] max-h-[90vh] flex flex-col py-6 px-6 rounded-[5px] overflow-y-auto ${
+        className={`relative bg-grey z-[99] w-[35rem] max-sm:w-[95%] max-h-[90vh] flex flex-col py-6 px-6 rounded-[5px] overflow-y-auto ${
           showModal ? "mt-0" : "mt-[5rem]"
         } fast_animation`}
       >
