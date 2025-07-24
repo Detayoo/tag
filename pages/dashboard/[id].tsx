@@ -9,8 +9,6 @@ import { useMutation, useQueries } from "@tanstack/react-query";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import React, { useState } from "react";
-// import { useForm } from "react-hook-form";
-// import { zodResolver } from "@hookform/resolvers/zod";
 import { CreateNewBulkTags } from "@/modals/CreateBulktags";
 import { SectorTag } from "@/types";
 
@@ -21,8 +19,6 @@ const SectionManagers = () => {
   const [perPage, setPerPage] = useState(50);
   const [itemOffset, setItemOffset] = useState(0);
   const [showModal, setShowModal] = useState(false);
-  //   const [tagNumber, setTagNumber] = useState("");
-  //   const [regNumber, setRegNumber] = useState("");
   const [showDrop, setShowDrop] = useState("");
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showCreateBulk, setShowCreateBulk] = useState(false);
@@ -50,7 +46,6 @@ const SectionManagers = () => {
     onSuccess: (data) => {
       toastMessage("success", data?.messages);
       setShowDrop("");
-      //   setTagNumber("");
       setSelectedTag(null);
       setShowDrop("");
       sectorList?.refetch();
@@ -139,14 +134,11 @@ const SectionManagers = () => {
                   <div className="absolute right-0 w-[200px] bg-white z-100 flex gap-y-[20px] flex-col rounded-[5px] p-[10px] bottom-0 shadow-md">
                     <button
                       onMouseOver={() => {
-                        // setTagNumber(each?.tagNumber);
-                        // setRegNumber(each?.registrationNumber);
                         setSelectedTag(each);
                       }}
                       onClick={() => {
-                        // setTagNumber(each?.tagNumber);
                         setShowDrop("");
-                        // setRegNumber(each?.registrationNumber);
+
                         setShowModal(true);
                         setSelectedTag(each);
                       }}
@@ -193,65 +185,73 @@ const SectionManagers = () => {
   return (
     <DashboardLayout title="Sector 1">
       <div>
-        <h3 className="text-[18px] mb-[10px] font-[500]">Tags List</h3>
-        <div className="flex justify-between flex-row-reverse">
-          <div className="flex gap-[10px]">
-            <button
-              onClick={() => setShowCreateModal(true)}
-              className="bg-[#fb9701] text-white px-[20px] border border-[#fb9701] py-[10px] flex gap-[5px] cursor-pointer items-center rounded-[5px]"
-            >
-              <Image width={24} height={24} alt="add" src="/icons/plus.svg" />
-              <p className="font-[500]">New New Tag</p>
-            </button>
+        <button
+          onClick={() => Router.back()}
+          className="flex items-center cursor-pointer gap-[10px]"
+        >
+          <Image width={24} height={24} alt="back" src="/icons/back.svg" />
+          <p className="font-[600]">Back</p>
+        </button>
+        <div className="bg-white mt-3 py-[20px]">
+          <div className="flex justify-between px-[20px] flex-row-reverse">
+            <div className="flex gap-[10px]">
+              <button
+                onClick={() => setShowCreateModal(true)}
+                className="bg-[#0D1430] text-white px-[20px] border border-[#0D1430] py-[10px] flex gap-[5px] cursor-pointer items-center rounded-[5px]"
+              >
+                <Image width={24} height={24} alt="add" src="/icons/plus.svg" />
+                <p className="font-[500]">New New Tag</p>
+              </button>
 
-            <button
-              onClick={() => setShowCreateBulk(true)}
-              className="border border-[#fb9701] text-[#fb9701] px-[20px] py-[10px] flex gap-[5px] cursor-pointer items-center rounded-[5px]"
-            >
-              <Image
-                width={24}
-                height={24}
-                alt="add"
-                src="/icons/clipboard-text.svg"
+              <button
+                onClick={() => setShowCreateBulk(true)}
+                className="border border-[#0D1430] text-[#0D1430] px-[20px] py-[10px] flex gap-[5px] cursor-pointer items-center rounded-[5px]"
+              >
+                <Image
+                  width={24}
+                  height={24}
+                  alt="add"
+                  src="/icons/clipboard-text.svg"
+                />
+                <p className="font-[500]">Import Tags</p>
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-[20px] pb-[10px] rounded-[5px]">
+            <div className="px-[20px] font-[500] text-[12px] py-[10px] bg-table-header flex">
+              <p className="w-[10%] pr-[10px]">Tag Number</p>
+              <p className="w-[15%] pr-[10px]">Car Registered Name</p>
+              <p className="w-[15%] pr-[10px]">User Name</p>
+              <p className="w-[12%] pr-[10px]">Registration</p>
+              <p className="w-[10%] pr-[10px]">Car Make</p>
+              <p className="w-[10%] pr-[10px]">Car Model</p>
+              <p className="w-[13%] pr-[10px]">Category</p>
+              <p className="w-[10%] pr-[10px]">Status</p>
+              <p className="w-[5%] pr-[10px]">Action</p>
+            </div>
+            {renderTable()}
+
+            <div className="px-4">
+              <Pagination
+                isFetching={sectorList?.isFetching}
+                itemOffset={itemOffset}
+                currentItems={list ?? []}
+                currentPage={currentPage - 1}
+                perPage={perPage}
+                pageCount={
+                  sectorList?.data?.data?.totalRecords
+                    ? Math.ceil(sectorList?.data?.data?.totalRecords / perPage)
+                    : 1
+                }
+                totalRecords={sectorList?.data?.data?.totalRecords ?? 0}
+                handlePageClick={handlePageClick}
+                handlePerPage={(e) => {
+                  setPerPage(e.target.value);
+                  Router.push(`/dashboard/${params?.id}`);
+                }}
               />
-              <p className="font-[500]">Import Tags</p>
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-[20px] pb-[10px] rounded-[5px] border border-border">
-          <div className="px-[20px] font-[500] text-[12px] py-[10px] border-b border-border bg-[#f3f4f8] flex">
-            <p className="w-[10%] pr-[10px]">Tag Number</p>
-            <p className="w-[15%] pr-[10px]">Car Registered Name</p>
-            <p className="w-[15%] pr-[10px]">User Name</p>
-            <p className="w-[12%] pr-[10px]">Registration</p>
-            <p className="w-[10%] pr-[10px]">Car Make</p>
-            <p className="w-[10%] pr-[10px]">Car Model</p>
-            <p className="w-[13%] pr-[10px]">Category</p>
-            <p className="w-[10%] pr-[10px]">Status</p>
-            <p className="w-[5%] pr-[10px]">Action</p>
-          </div>
-          {renderTable()}
-
-          <div className="px-4">
-            <Pagination
-              isFetching={sectorList?.isFetching}
-              itemOffset={itemOffset}
-              currentItems={list ?? []}
-              currentPage={currentPage - 1}
-              perPage={perPage}
-              pageCount={
-                sectorList?.data?.data?.totalRecords
-                  ? Math.ceil(sectorList?.data?.data?.totalRecords / perPage)
-                  : 1
-              }
-              totalRecords={sectorList?.data?.data?.totalRecords ?? 0}
-              handlePageClick={handlePageClick}
-              handlePerPage={(e) => {
-                setPerPage(e.target.value);
-                Router.push(`/dashboard/${params?.id}`);
-              }}
-            />
+            </div>
           </div>
         </div>
       </div>

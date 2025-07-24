@@ -8,8 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 const Dashboard = () => {
-  const { user } = useAuth();
-
   const [sectorList] = useQueries({
     queries: [
       {
@@ -59,7 +57,7 @@ const Dashboard = () => {
 
             <Link
               href={`/dashboard/${each?.id}`}
-              className="block bg-[#fb9701] py-[10px] text-white text-center rounded-[5px]"
+              className="block bg-[#0D1430] py-[10px] text-white text-center rounded-[5px]"
             >
               View Details
             </Link>

@@ -46,6 +46,13 @@ export const inviteSchema = z
     }
   );
 
+export const searchTag = z.object({
+  tagNumber: string().nonempty({ message: "Enter Tag Number" }),
+  carRegistrationNumber: string().nonempty({
+    message: "Enter Tag Registration Number",
+  }),
+});
+
 export const createTagSchema = z.object({
   name: string().nonempty({
     message: "Name is required",

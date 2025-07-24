@@ -69,7 +69,7 @@ export const PaymentsSettings = () => {
                     setSelectedType("residential");
                     setShowModal(true);
                   }}
-                  className="block bg-[#fb9701] cursor-pointer w-full py-[10px] text-[14px] font-[600] text-white text-center rounded-[5px]"
+                  className="block bg-[#0D1430] cursor-pointer w-full py-[10px] text-[14px] font-[600] text-white text-center rounded-[5px]"
                 >
                   Change Residential Fee
                 </button>
@@ -103,7 +103,7 @@ export const PaymentsSettings = () => {
                     setSelectedType("non-residential");
                     setShowModal(true);
                   }}
-                  className="block bg-[#fb9701] cursor-pointer w-full py-[10px] text-[14px] font-[600] text-white text-center rounded-[5px]"
+                  className="block bg-[#0D1430] cursor-pointer w-full py-[10px] text-[14px] font-[600] text-white text-center rounded-[5px]"
                 >
                   Change Non-Residential Fee
                 </button>

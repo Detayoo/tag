@@ -83,6 +83,25 @@ const Payments = () => {
     } catch (err) {}
   };
 
+  const selectAll = () => {
+    if (!tags) return;
+
+    // Get all IDs of tags that are NOT paid
+    const unpaidTagIds = tags
+      .filter((tag: any) => tag.status !== "paid")
+      .map((tag: any) => tag.id);
+
+    // If all unpaid IDs are already selected => deselect all
+    const allSelected = unpaidTagIds.every((id) => selectedId.includes(id));
+
+    if (allSelected) {
+      // Remove all unpaid IDs from selectedId
+      setSelectedId((prev) => prev.filter((id) => !unpaidTagIds.includes(id)));
+    } else {
+      // Add all unpaid IDs
+      setSelectedId(unpaidTagIds);
+    }
+  };
   const renderTable = () => {
     if (isFetching) {
       return <ListLoader message="Fetching tags..." />;
@@ -126,7 +145,7 @@ const Payments = () => {
                   <button
                     onClick={toggleSelectedId}
                     className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
-                      isSelected ? "bg-[#fb9701]" : ""
+                      isSelected ? "bg-[#0D1430]" : ""
                     }`}
                   >
                     {isSelected && (
@@ -165,7 +184,7 @@ const Payments = () => {
     <DashboardLayout title="Payments">
       <Title name="Payments" description="Manage your preferences" />
       <div className="mt-5 bg-white py-5 rounded-[10px]">
-        <div className="flex flex-row-reverse">
+        <div className="flex flex-row-reverse px-[20px]">
           <div className="flex gap-[10px]">
             <button
               onClick={() =>
@@ -174,7 +193,7 @@ const Payments = () => {
                   : handleInitiatePayment()
               }
               disabled={selectedId?.length === 0}
-              className={`flex gap-[7px] cursor-pointer rounded-[5px] items-center py-[10px] px-[15px] border text-white border-[#fb9701] bg-[#fb9701] ${
+              className={`flex gap-[7px] cursor-pointer rounded-[5px] items-center py-[10px] px-[15px] border text-white border-[#0D1430] bg-[#0D1430] ${
                 selectedId?.length === 0 ? "opacity-60" : ""
               }`}
             >
@@ -193,7 +212,25 @@ const Payments = () => {
         </div>
         <div className={`mt-2 w-full overflow-x-auto`}>
           <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] uppercase">
-            <p className="w-[3%] pl-2"></p>
+            <div className="w-[3%] pl-2">
+              <button
+                onClick={selectAll}
+                className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
+                  tags
+                    ?.filter((tag: any) => tag.status !== "paid")
+                    .every((tag) => selectedId.includes(tag.id))
+                    ? "bg-[#0D1430]"
+                    : ""
+                }`}
+              >
+                <Image
+                  width={10}
+                  height={10}
+                  alt="checked"
+                  src="/icons/checked.svg"
+                />
+              </button>
+            </div>
             <p className="w-[15%] pl-2">name</p>
             <p className="w-[15%] pl-2">car Registered Name</p>
             <p className="w-[10%] pl-2">tag number</p>

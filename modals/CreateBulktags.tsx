@@ -27,7 +27,7 @@ export const CreateNewBulkTags = ({
     resolver: zodResolver(createBulkTagSchema),
   });
 
-  const values = watch();
+  const file = watch("sheets")?.[0];
 
   const { mutateAsync, isPending } = useMutation({
     mutationFn: createBulkTagFn,
@@ -71,13 +71,36 @@ export const CreateNewBulkTags = ({
             className="cursor-pointer"
           />
         </div>
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="w-full flex flex-col gap-y-8 mt-7"
-        >
-          <input type="file" {...register("sheets")} accept=".csv" />
+        <form onSubmit={handleSubmit(onSubmit)} className="w-full">
+          <input
+            id="upload"
+            type="file"
+            className="w-0 h-0"
+            {...register("sheets")}
+            accept=".csv"
+          />
+
+          <p className="">Upload Tags</p>
+
+          <label
+            htmlFor="upload"
+            className="bg-table-header flex my-[15px] justify-center gap-[10px] border border-dashed cursor-pointer border-[#0D1430] px-[15px] py-[13px] rounded-[5px]"
+          >
+            <Image
+              width={24}
+              height={24}
+              alt="upload"
+              src="/icons/upload.svg"
+            />
+            <p className="text-[14px] truncate max-w-[65%] text-[#0D1430]">
+              {file ? file.name : "Upload Tags(CSV)"}
+            </p>
+          </label>
+
           {errors.sheets && (
-            <p className="text-red-500">{errors.sheets.message as string}</p>
+            <p className="text-red-500 mb-[15px]">
+              {errors.sheets.message as string}
+            </p>
           )}
 
           <Button

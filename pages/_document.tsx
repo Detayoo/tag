@@ -6,6 +6,7 @@ export default function Document() {
     <Html lang="en">
       <Head />
       <body className="antialiased">
+        <link rel="shortcut icon" href="/favicon.svg" />
         <Main />
         <NextScript />
         <Script

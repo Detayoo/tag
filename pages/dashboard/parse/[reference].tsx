@@ -16,7 +16,7 @@ const TagReference = () => {
   const Router = useRouter();
   const params = useParams();
   const [currentPage, setCurrentPage] = useState(1);
-  const [perPage, setPerPage] = useState(50);
+  const [perPage, setPerPage] = useState(500);
   const [itemOffset, setItemOffset] = useState(0);
   const [selectedId, setSelectedId] = useState<string[]>([]);
 
@@ -83,6 +83,22 @@ const TagReference = () => {
     } catch (err) {}
   };
 
+  const selectAll = () => {
+    if (!list) return;
+
+    const allTagIds = list.map((tag: any) => tag.id);
+
+    const allSelected = allTagIds.every((id: string) =>
+      selectedId.includes(id)
+    );
+
+    if (allSelected) {
+      setSelectedId([]);
+    } else {
+      setSelectedId(allTagIds);
+    }
+  };
+
   const handlePageClick = ({ selected }: { selected: number }) => {
     if (!sectorList?.data) return;
     const newOffset =
@@ -132,7 +148,7 @@ const TagReference = () => {
                 <button
                   onClick={toggleSelectedId}
                   className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
-                    isSelected ? "bg-[#fb9701]" : ""
+                    isSelected ? "bg-[#0D1430]" : ""
                   }`}
                 >
                   {isSelected && (
@@ -219,7 +235,14 @@ const TagReference = () => {
       <Header title="Batch List" />
       <div className="p-[20px]">
         <div>
-          <div className="flex flex-row-reverse">
+          <button
+            onClick={() => Router.back()}
+            className="flex items-center cursor-pointer gap-[10px]"
+          >
+            <Image width={24} height={24} alt="back" src="/icons/back.svg" />
+            <p className="font-[600]">Back</p>
+          </button>
+          <div className="flex mt-3 flex-row-reverse">
             <div className="flex gap-[10px]">
               <button
                 onClick={() =>
@@ -227,7 +250,7 @@ const TagReference = () => {
                     ? toastMessage("error", "No Tag(s) Selected")
                     : handleApproveTag()
                 }
-                className="flex gap-[7px] cursor-pointer rounded-[5px] items-center py-[10px] px-[15px] border text-white border-[#fb9701] bg-[#fb9701]"
+                className="flex gap-[7px] cursor-pointer rounded-[5px] items-center py-[10px] px-[15px] border text-white border-[#0D1430] bg-[#0D1430]"
               >
                 <Image
                   width={20}
@@ -257,14 +280,30 @@ const TagReference = () => {
                 />
 
                 <p className="text-[13px]">
-                  {isPending ? "Deleting..." : "Delete Selected Tags"}{" "}
+                  {isPending ? "Deleting..." : "Delete Selected Tags"}
                 </p>
               </button>
             </div>
           </div>
-          <div className="mt-[20px] pb-[10px] rounded-[5px] border border-border">
-            <div className="px-[10px] font-[500] text-[12px] py-[10px] border-b border-border bg-[#f3f4f8] flex">
-              <div className="w-[3%]"></div>
+          <div className="mt-[20px] pb-[10px]">
+            <div className="px-[10px] font-[500] text-[12px] py-[10px] bg-table-header flex">
+              <div className="w-[3%] flex justify-center">
+                <button
+                  onClick={selectAll}
+                  className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
+                    list?.every((tag: any) => selectedId.includes(tag.id))
+                      ? "bg-[#0D1430]"
+                      : ""
+                  }`}
+                >
+                  <Image
+                    width={10}
+                    height={10}
+                    alt="checked"
+                    src="/icons/checked.svg"
+                  />
+                </button>
+              </div>
               <p className="w-[10%] pr-[10px]">Tag Number</p>
               <p className="w-[15%] pr-[10px]">Car Registered Name</p>
               <p className="w-[15%] pr-[10px]">User Name</p>
@@ -292,7 +331,7 @@ const TagReference = () => {
                 handlePageClick={handlePageClick}
                 handlePerPage={(e) => {
                   setPerPage(e.target.value);
-                  Router.push(`/dashboard/${params?.id}`);
+                  Router.push(`/dashboard/parse/${params?.reference}`);
                 }}
               />
             </div>
