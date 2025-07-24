@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import Image from "next/image";
 import { format } from "date-fns";
+
 import { ModalContainer } from "@/components/ModalContainer";
 import { SectorTag } from "@/types";
 import { formatDate } from "@/utils";
@@ -84,9 +85,17 @@ export const TagDetails = ({
 
         <ListItem name="Car Model" value={tag?.model ?? "-"} />
 
-        <ListItem name="Category" value={tag?.category ?? "-"} />
+        <ListItem
+          name="Category"
+          value={tag?.category?.replaceAll("-", " ") ?? "-"}
+          valueClassName="text-right capitalize"
+        />
 
-        <ListItem name="Type" value={tag?.type ?? "-"} />
+        <ListItem
+          name="Type"
+          value={tag?.type?.replaceAll("-", " ") ?? "-"}
+          valueClassName="text-right capitalize"
+        />
 
         <ListItem name="Address" value={tag?.address ?? "-"} />
 
