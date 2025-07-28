@@ -12,12 +12,15 @@ const DashboardLayout = ({
   childrenRef?: Ref<HTMLDivElement>;
 }) => {
   return (
-    <div className="flex h-screen">
+    <div className="flex h-screen max-sm:h-full">
       <Sidebar />
       <div className="flex flex-col flex-1">
         <Header title={title} />
 
-        <div ref={childrenRef} className="flex-1 overflow-y-auto p-8 bg-[#f9f9f9]">
+        <div
+          ref={childrenRef}
+          className="flex-1 overflow-y-auto p-8 max-sm:p-3 bg-[#f9f9f9]"
+        >
           {children}
         </div>
       </div>

@@ -53,7 +53,7 @@ export const Pagination = ({
           <option value="500">500</option>
           <option value="1000">1000</option>
         </select>
-        <p className="text-[14px] text-primary-black 2xs:hidden">
+        <p className="text-[14px] text-primary-black max-2xs:hidden">
           Showing {1 + itemOffset} to {itemOffset + currentItems?.length} of{" "}
           {totalRecords}
         </p>

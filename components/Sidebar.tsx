@@ -21,7 +21,7 @@ export const Sidebar = () => {
   };
 
   return (
-    <div className="w-[280px] shrink-0 bg-white h-screen flex flex-col">
+    <div className="w-[280px] max-md:hidden shrink-0 bg-white h-screen flex flex-col">
       <div className="h-[120px] bg-primary flex flex-col justify-center items-center">
         <div>
           <Link href="/">
@@ -33,9 +33,6 @@ export const Sidebar = () => {
               src="/icons/logo.svg"
             />
           </Link>
-          {/* <p className="text-lg font-onest-medium capitalize mt-3 bg-white rounded-full w-10 h-10 flex items-center justify-center">
-            {user?.name?.split(" ")[0]?.charAt(0)}
-          </p> */}
         </div>
       </div>
 

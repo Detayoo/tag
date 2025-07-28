@@ -68,8 +68,8 @@
   --breakpoint-*: initial;
   --breakpoint-xs: 28rem; /* 400 */
   --breakpoint-2xs: 40rem; /*640 */
-  --breakpoint-sm: 45rem; /* 720 */
-  --breakpoint-md: 65rem; /*1024*/
+  --breakpoint-sm: 49rem; /* 720 */
+  --breakpoint-md: 66rem; /*1024*/
   --breakpoint-lg: 80rem; /*1280*/
   --breakpoint-xl: 105rem; /*1680*/
   --breakpoint-xxl: 200rem;

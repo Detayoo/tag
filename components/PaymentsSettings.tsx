@@ -40,8 +40,8 @@ export const PaymentsSettings = () => {
           <BigLoader />
         ) : (
           <div className="">
-            <div className="flex gap-[20px]">
-              <div className="bg-white rounded-[5px] w-[38%] border border-border shadow-md p-[20px]">
+            <div className="flex gap-[20px] flex-wrap">
+              <div className="bg-white rounded-[5px] w-[38%] max-md:w-[49%] max-sm:w-full border border-border shadow-md p-[20px]">
                 <h3 className="text-[18px] font-[600] pb-[5px] border-b border-border">
                   Residential Fee
                 </h3>
@@ -75,7 +75,7 @@ export const PaymentsSettings = () => {
                 </button>
               </div>
 
-              <div className="bg-white rounded-[5px] w-[38%] border border-border shadow-md p-[20px]">
+              <div className="bg-white rounded-[5px] w-[38%] max-md:w-[49%] max-sm:w-full border border-border shadow-md p-[20px]">
                 <h3 className="text-[18px] font-[600] pb-[5px] border-b border-border">
                   Non-Residential Fee
                 </h3>

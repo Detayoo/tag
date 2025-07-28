@@ -17,7 +17,7 @@ export default function Home() {
 
           <Link
             href="/login"
-            className="bg-white rounded-[5px] text-[14px] px-[25px] py-[10px] max-md:hidden"
+            className="bg-white rounded-[5px] text-[14px] px-[25px] py-[10px]"
           >
             Login
           </Link>

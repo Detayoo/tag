@@ -25,7 +25,7 @@ export const OnboardingLayout = ({
 
   return (
     <div className="w-full h-screen flex">
-      <div className="w-[50%] p-[30px] h-full background-auth">
+      <div className="w-[50%] max-md:hidden p-[30px] h-full background-auth">
         <Link href="/">
           <Image
             width={100}
@@ -36,8 +36,7 @@ export const OnboardingLayout = ({
           />
         </Link>
       </div>
-      <div className="w-[50%] h-full flex flex-col relative overflow-y-auto">
-        <div className="w-full h-[10vh] bg-primary-white sticky left-0 top-0 flex items-center pl-[30px]"></div>
+      <div className="w-[50%] max-md:w-full h-full flex flex-col relative overflow-y-auto">
         {children}
       </div>
     </div>

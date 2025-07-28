@@ -1,6 +1,6 @@
 import { EmptyList, FetchError } from "@/components";
+import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
 import { BigLoader } from "@/components/Loader";
-import { useAuth } from "@/contexts/AuthContext";
 import DashboardLayout from "@/layout/DashboardLayout";
 import { getStatusFn } from "@/services/queries/sectors";
 import { useQueries } from "@tanstack/react-query";
@@ -42,7 +42,7 @@ const Dashboard = () => {
         {list?.map((each: any) => (
           <div
             key={each?.id}
-            className="bg-white rounded-[5px] w-[31%] border border-border shadow-md px-[10px] py-[20px]"
+            className="bg-white rounded-[5px] w-[31%] max-sm:w-[48%] max-2xs:w-full border border-border shadow-md px-[10px] py-[20px]"
           >
             <Image
               width={40}
@@ -77,4 +77,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default AuthenticatedRoute(Dashboard);

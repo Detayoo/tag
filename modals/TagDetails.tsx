@@ -111,7 +111,7 @@ export const TagDetails = ({
   return (
     <ModalContainer showModal={showModal} closeModal={closeModal}>
       <div
-        className={`absolute z-[100] w-[30rem] h-[100dvh] top-0 bg-white flex flex-col pt-[30px] ${
+        className={`absolute z-[100] w-[30rem] max-2xs:w-[90%] h-[100vh] max-sm:h-full top-0 bg-white flex flex-col pt-[30px] ${
           showModal ? "right-0" : "right-[-30rem]"
         } fast_animation overflow-y-auto`}
       >

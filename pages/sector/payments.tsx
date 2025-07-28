@@ -180,6 +180,136 @@ const Payments = () => {
     );
   };
 
+  const renderMobileTable = () => {
+    if (isFetching) {
+      return <ListLoader message="Fetching tags..." />;
+    }
+
+    if (isError) {
+      return (
+        <FetchError message="Error fetching tags" refetch={() => refetch()} />
+      );
+    }
+
+    if (tags?.length === 0) {
+      return (
+        <EmptyList
+          message1="No tags to display"
+          message2="Tags will be displayed here once available."
+        />
+      );
+    }
+
+    return (
+      <div className="mt-[20px] px-[10px]">
+        <div className="flex flex-row-reverse mb-[10px]">
+          <div className="flex items-center gap-[5px]">
+            <p>Select All</p>
+
+            <button
+              onClick={selectAll}
+              className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
+                tags?.every((tag: any) => selectedId.includes(tag.id))
+                  ? "bg-[#0D1430]"
+                  : ""
+              }`}
+            >
+              <Image
+                width={10}
+                height={10}
+                alt="checked"
+                src="/icons/checked.svg"
+              />
+            </button>
+          </div>
+        </div>
+
+        {tags?.map((tag: any) => {
+          const isSelected = selectedId.includes(tag.id);
+
+          const toggleSelectedId = () => {
+            if (isSelected) {
+              setSelectedId((prev) => prev.filter((id) => id !== tag.id));
+            } else {
+              setSelectedId((prev) => [...prev, tag.id]);
+            }
+          };
+
+          return (
+            <div
+              key={tag?.id}
+              className="relative mb-[0] w-full flex justify-between gap-[8px] border-b border-border py-[10px]"
+            >
+              <div className="flex-1">
+                <div className="flex items-center gap-[10px]">
+                  <h3 className="text-[14px] font-[600] opacity-70">
+                    Tag Number/Name:
+                  </h3>
+                  <div className="flex">
+                    <Image
+                      width={15}
+                      height={15}
+                      alt="image"
+                      src="/icons/nav/tags.svg"
+                    />
+                    <p className="text-[14px] capitalize flex-1 truncate">
+                      {tag?.tagNumber} / {tag?.name || ""}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex mt-[5px] items-center gap-[10px]">
+                  <h3 className="text-[12px] opacity-60 font-[600]">
+                    Payment status:
+                  </h3>
+                  <div className="flex">
+                    <Image
+                      width={15}
+                      height={15}
+                      alt="image"
+                      src="/icons/nav/money.svg"
+                      className=""
+                    />
+
+                    <p
+                      className={`text-[12px] flex-1 truncate capitalize font-[600] ${
+                        tag?.status === "paid"
+                          ? "text-green-600"
+                          : "text-red-600"
+                      } `}
+                    >
+                      {tag?.status}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                {tag?.status === "paid" ? null : (
+                  <button
+                    onClick={toggleSelectedId}
+                    className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
+                      isSelected ? "bg-[#0D1430]" : ""
+                    }`}
+                  >
+                    {isSelected && (
+                      <Image
+                        width={10}
+                        height={10}
+                        alt="checked"
+                        src="/icons/checked.svg"
+                      />
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+
   return (
     <DashboardLayout title="Payments">
       <Title name="Payments" description="Manage your preferences" />
@@ -210,7 +340,9 @@ const Payments = () => {
             </button>
           </div>
         </div>
-        <div className={`mt-2 w-full overflow-x-auto`}>
+        <div className="hidden max-sm:block">{renderMobileTable()}</div>
+
+        <div className={`mt-2 w-full overflow-x-auto max-sm:hidden`}>
           <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] uppercase">
             <div className="w-[3%] pl-2">
               <button

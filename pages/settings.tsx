@@ -5,6 +5,7 @@ import { Title } from "@/components/Title";
 import { ProfileTab } from "@/components/ProfileTab";
 import { ChangePasswordTab } from "@/components/ChangePassword";
 import { PaymentsSettings } from "@/components/PaymentsSettings";
+import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
 
 const SettingsAdmin = () => {
   const router = useRouter();
@@ -41,11 +42,13 @@ const SettingsAdmin = () => {
   return (
     <DashboardLayout title="Settings">
       <Title name="Settings" description="Manage your preferences" />
-      <div className="p-4">
-        <h2 className="text-[18px] mb-10">Manage your preferences</h2>
-        <div className="flex gap-x-4 border-b mb-6">
+      <div className="p-4 max-2xs:p-2">
+        <h2 className="text-[18px] mb-10 max-sm:mb-5">
+          Manage your preferences
+        </h2>
+        <div className="flex gap-x-4 max-sm:gap-x-2  border-b mb-6">
           <button
-            className={`px-4 py-2 font-medium border-b-2 transition-colors cursor-pointer ${
+            className={`px-4 py-2 font-medium border-b-2 max-sm:text-[14px] transition-colors cursor-pointer ${
               activeTab === "profile"
                 ? "border-primary text-primary"
                 : "border-transparent"
@@ -56,7 +59,7 @@ const SettingsAdmin = () => {
             Profile
           </button>
           <button
-            className={`px-4 py-2 font-medium border-b-2 transition-colors cursor-pointer ${
+            className={`px-4 py-2 font-medium border-b-2 max-sm:text-[14px] transition-colors cursor-pointer ${
               activeTab === "password"
                 ? "border-primary text-primary"
                 : "border-transparent"
@@ -68,7 +71,7 @@ const SettingsAdmin = () => {
           </button>
 
           <button
-            className={`px-4 py-2 font-medium border-b-2 transition-colors cursor-pointer ${
+            className={`px-4 py-2 font-medium border-b-2 max-sm:text-[14px] transition-colors cursor-pointer ${
               activeTab === "payments"
                 ? "border-primary text-primary"
                 : "border-transparent"
@@ -87,4 +90,4 @@ const SettingsAdmin = () => {
   );
 };
 
-export default SettingsAdmin;
+export default AuthenticatedRoute(SettingsAdmin);

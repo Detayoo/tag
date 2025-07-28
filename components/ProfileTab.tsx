@@ -12,7 +12,7 @@ export const ProfileTab = () => {
       <h3 className="font-semibold bg-[#0D14300D] h-12 flex items-center px-4 capitalize">
         user information
       </h3>
-      <div className="grid grid-cols-3 gap-x-4 gap-y-9 bg-white px-4 py-7 rounded-b-[10px]">
+      <div className="grid grid-cols-3 max-sm:grid-cols-1 gap-x-4 gap-y-9 bg-white px-4 py-7 rounded-b-[10px]">
         <div className="flex flex-col gap-1">
           <span className="text-[13px] opacity-80">Name</span>
           <span className="text-sm font-geist-medium">{user?.name ?? "-"}</span>
