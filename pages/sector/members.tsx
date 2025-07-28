@@ -11,6 +11,7 @@ import { Member } from "@/types";
 import { AuthenticatedRoute } from "@/components/AuthenticatedRoute";
 import DashboardLayout from "@/layout/DashboardLayout";
 import { Title } from "@/components/Title";
+import Image from "next/image";
 
 const MembersPage = () => {
   const router = useRouter();
@@ -136,11 +137,89 @@ const MembersPage = () => {
       </div>
     ));
   };
+
+  const renderMobileTable = () => {
+    if (isFetching) {
+      return <ListLoader message="Loading please wait..." />;
+    }
+    if (isError) {
+      return (
+        <FetchError
+          message="Error fetching members"
+          refetch={() => refetch()}
+        />
+      );
+    }
+    if (members?.length == 0) {
+      return (
+        <EmptyList
+          message1="No members to display"
+          message2="Members will be displayed here once invited."
+        />
+      );
+    }
+
+    return (
+      <div className="mt-[20px] px-[10px]">
+        {members?.map((each: any) => (
+          <div
+            key={each?.id}
+            className="relative mb-[0] w-full flex justify-between gap-[8px] border-b border-border py-[10px]"
+          >
+            <div className="flex-1">
+              <div className="flex items-center gap-[10px]">
+                <h3 className="text-[14px] font-[600] opacity-70">User:</h3>
+                <div className="flex">
+                  <Image
+                    width={15}
+                    height={15}
+                    alt="image"
+                    src="/icons/nav/tags.svg"
+                    className=""
+                  />
+
+                  <p className="text-[14px] capitalize flex-1 truncate">
+                    {each?.name || ""}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex mt-[5px] items-center gap-[10px]">
+                <h3 className="text-[12px] opacity-60 font-[600]">Email:</h3>
+                <div className="flex">
+                  <p className={`text-[13px] font-[600] flex-1 truncate`}>
+                    {each?.email || ""}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedMember(each);
+                  setShowConfirmActionModal(true);
+                }}
+                className={`w-full py-[14px]  font-[600] px-4 font-onest-medium text-center text-[12px] bg-white cursor-pointer ${
+                  each?.isSuspended ? "text-success-text" : "text-error-text"
+                }`}
+              >
+                {each?.isSuspended ? "ENABLE" : "SUSPEND"}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <DashboardLayout title="Members">
       <Title name="Members" description="View all members" />
       <div className="mt-5 bg-white rounded-[10px]">
-        <div className={`mt-2 w-full overflow-x-auto`}>
+        <div className="hidden max-sm:block">{renderMobileTable()}</div>
+        <div className={`mt-2 w-full overflow-x-auto max-sm:hidden`}>
           <div className="bg-table-header py-[14px] px-4 font-onest-medium text-[12px] flex justify-between md:w-full 2xs:max-w-[130%] w-[230%] uppercase">
             <p className="w-[10%] pl-2">name</p>
             <p className="w-[15%] pl-2">email</p>

@@ -3,13 +3,28 @@ import { useState } from "react";
 
 import { useAuth } from "@/contexts";
 import router from "next/router";
+import { MobileNav } from "@/modals/MobileNav";
 
 export const Header = ({ title }: { title: string }) => {
   const { user, logout } = useAuth();
   const [dropdown, setDropdown] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+
   return (
-    <div className="w-full flex items-center justify-between px-6 py-3 bg-white sticky top-0 left-0 z-[2] border-border border-b-[1px]">
-      <p className="text-[18px]">{title}</p>
+    <div className="w-full flex items-center justify-between px-6 max-2xs:px-3 py-3 bg-white sticky top-0 left-0 z-[2] border-border border-b-[1px]">
+      <p className="text-[18px] max-md:hidden">{title}</p>
+
+      <button
+        onClick={() => setShowModal(true)}
+        className="hidden max-md:block"
+      >
+        <Image
+          width={30}
+          height={30}
+          alt="hamburger"
+          src="/icons/hamburger.svg"
+        />
+      </button>
 
       <div className="py-[6px] px-[12px] flex gap-x-[30px] border border-border rounded-[10px]">
         <div className="flex items-center gap-[10px]">
@@ -84,6 +99,8 @@ export const Header = ({ title }: { title: string }) => {
           </button>
         </div>
       </div>
+
+      <MobileNav showModal={showModal} closeModal={() => setShowModal(false)} />
     </div>
   );
 };

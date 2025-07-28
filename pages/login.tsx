@@ -7,7 +7,7 @@ const login = () => {
   return (
     <OnboardingLayout>
       <Title name="Login" />
-      <div className="flex-1 w-full px-[100px] py-[30px] flex items-center">
+      <div className="flex-1 w-full px-[100px] max-2xs:p-[20px] py-[30px] flex items-center">
         <div className="w-full">
           <p className="text-[28px] text-primary-black">Welcome back</p>
           <p className="text-[16px] text-black-70% mt-[2px]">

@@ -131,7 +131,7 @@ const InvitationAcceptancePage = () => {
   return (
     <OnboardingLayout>
       <Title name="Accept Invite" />
-      <div className="flex-1 w-full px-[100px] py-[30px] flex items-center">
+      <div className="flex-1 w-full px-[100px] max-2xs:p-[20px] py-[30px] flex items-center">
         {renderDetails()}
       </div>
     </OnboardingLayout>

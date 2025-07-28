@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ModalContainer } from "@/components";
+import { FetchError, ModalContainer } from "@/components";
 import { useQueries } from "@tanstack/react-query";
 import { getSectorDetailFn } from "@/services/queries/sectors";
 import { ReactNode } from "react";
@@ -18,7 +18,7 @@ const ListItem = ({
 }) => {
   return (
     <div className="border-b border-b-[#EBEBEB] py-4 flex justify-between items-start">
-      <p className="text-sm max-w-[30%]">{name}</p>
+      <p className="text-sm max-w-[30%] font-[600]">{name}</p>
       <p
         className={`flex flex-col items-end gap-y-3 text-sm font-onest-medium max-w-[60%] ${valueClassName}`}
       >
@@ -57,10 +57,14 @@ export const SearchedTag = ({
   const tag = tagDetails?.data?.data;
 
   const renderBody = () => {
+    if (tagDetails?.isError) {
+      return <FetchError refetch={closeModal} message="Error Fetching Tag" />;
+    }
+
     return (
       <div className="overflow-y-auto flex-1 px-6 max-sm:px-2 py-6">
         <div className="border-b border-b-[#eeeeee] py-4 flex justify-between items-center">
-          <p className="text-sm">Status</p>
+          <p className="text-sm font-[600]">Status</p>
 
           <div
             className={`px-[25px] py-[7px] text-white capitalize rounded-[5px] ${
@@ -70,19 +74,11 @@ export const SearchedTag = ({
             {tag?.status?.toLowerCase()}
           </div>
         </div>
-        <div className="border-b border-b-[#EEEEEE] py-4 flex justify-between items-start">
-          <p className="text-sm">Date and Time</p>
-          <div className="flex flex-col items-end gap-y-3 text-sm font-onest-medium">
-            <span>
-              {tag?.createdAt
-                ? format(new Date(tag?.createdAt), "do MMMM yyyy")
-                : "N/A"}
-            </span>
-            <span className="">
-              {tag?.createdAt ? format(new Date(tag?.createdAt), "p") : ""}
-            </span>
-          </div>
-        </div>
+
+        <ListItem
+          name="Renewal Date"
+          value={tag?.nextRenewalDue ? formatDate(tag?.nextRenewalDue) : "-"}
+        />
 
         <ListItem name="Name" value={tag?.name ?? "-"} />
 
@@ -118,11 +114,6 @@ export const SearchedTag = ({
           name="Type"
           value={tag?.type?.replaceAll("-", " ") ?? "-"}
           valueClassName="text-right capitalize"
-        />
-
-        <ListItem
-          name="Renewal Date"
-          value={tag?.nextRenewalDue ? formatDate(tag?.nextRenewalDue) : "-"}
         />
       </div>
     );

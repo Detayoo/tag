@@ -230,6 +230,159 @@ const TagReference = () => {
     );
   };
 
+  const renderMobileTable = () => {
+    if (sectorList?.isFetching) {
+      return <BigLoader />;
+    }
+
+    if (sectorList?.isError) {
+      return (
+        <FetchError
+          refetch={() => sectorList?.refetch()}
+          message="Error Fetching Tags"
+        />
+      );
+    }
+
+    if (list?.length === 0) {
+      return <EmptyList message1="No Tag Found" />;
+    }
+
+    return (
+      <div className="mt-[20px] px-[10px] max-2xs:p-0">
+        <div className="flex flex-row-reverse mb-[10px]">
+          <div className="flex items-center gap-[5px]">
+            <p>Select All</p>
+
+            <button
+              onClick={selectAll}
+              className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
+                list?.every((tag: any) => selectedId.includes(tag.id))
+                  ? "bg-[#0D1430]"
+                  : ""
+              }`}
+            >
+              <Image
+                width={10}
+                height={10}
+                alt="checked"
+                src="/icons/checked.svg"
+              />
+            </button>
+          </div>
+        </div>
+        {list?.map((each: any) => {
+          const isSelected = selectedId.includes(each.id);
+
+          const toggleSelectedId = () => {
+            if (isSelected) {
+              setSelectedId((prev) => prev.filter((id) => id !== each.id));
+            } else {
+              setSelectedId((prev) => [...prev, each.id]);
+            }
+          };
+          return (
+            <div
+              key={each?.id}
+              className="relative mb-[0] w-full flex justify-between gap-[8px] border-b border-border py-[10px]"
+            >
+              <div className="flex-1">
+                <div className="flex items-center gap-[10px]">
+                  <h3 className="text-[14px] font-[600]">
+                    Tag Number/Car Reg:
+                  </h3>
+                  <div className="flex">
+                    <Image
+                      width={15}
+                      height={15}
+                      alt="image"
+                      src="/icons/nav/tags.svg"
+                      className=""
+                    />
+
+                    <p className="text-[14px] flex-1 truncate">
+                      {each?.parsedFields?.TAG_NUMBER?.isValid ? (
+                        each?.parsedFields?.TAG_NUMBER?.value
+                      ) : (
+                        <span className="text-red-600">Error</span>
+                      )}
+                      /
+                      {each?.parsedFields?.REGISTRATION_NUMBER?.isValid ? (
+                        each?.parsedFields?.REGISTRATION_NUMBER?.value
+                      ) : (
+                        <span className="text-red-600">Error</span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex mt-[5px] items-center gap-[10px]">
+                  <h3 className="text-[12px] opacity-60 font-[600]">
+                    Car Make/Model:
+                  </h3>
+                  <div className="flex">
+                    <p className="text-[12px] flex-1 truncate">
+                      {each?.parsedFields?.CAR_MAKE?.isValid ? (
+                        each?.parsedFields?.CAR_MAKE?.value
+                      ) : (
+                        <span className="text-red-600">Error</span>
+                      )}
+                      /
+                      {each?.parsedFields?.MODEL?.isValid ? (
+                        each?.parsedFields?.MODEL?.value
+                      ) : (
+                        <span className="text-red-600">Error</span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex mt-[5px] items-center gap-[10px]">
+                  <h3 className="text-[12px] opacity-60 font-[600]">
+                    Name/Category:
+                  </h3>
+                  <div className="flex">
+                    <p className="text-[12px] flex-1 truncate">
+                      {each?.parsedFields?.NAME?.isValid ? (
+                        each?.parsedFields?.NAME?.value
+                      ) : (
+                        <span className="text-red-600">Error</span>
+                      )}
+                      /
+                      {each?.parsedFields?.CATEGORY?.isValid ? (
+                        each?.parsedFields?.CATEGORY?.value
+                      ) : (
+                        <span className="text-red-600">Error</span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-[5px]">
+                <button
+                  onClick={toggleSelectedId}
+                  className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
+                    isSelected ? "bg-[#0D1430]" : ""
+                  }`}
+                >
+                  {isSelected && (
+                    <Image
+                      width={10}
+                      height={10}
+                      alt="checked"
+                      src="/icons/checked.svg"
+                    />
+                  )}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+
   return (
     <div>
       <Header title="Batch List" />
@@ -257,9 +410,10 @@ const TagReference = () => {
                   height={20}
                   alt="eye"
                   src="/icons/checked.svg"
+                  className="max-2xs:hidden"
                 />
 
-                <p className="text-[13px] text-white">
+                <p className="text-[13px] text-white max-2xs:text-[12px]">
                   {approvePending ? "Approving..." : "Approve Selected Tags"}{" "}
                 </p>
               </button>
@@ -277,43 +431,49 @@ const TagReference = () => {
                   height={24}
                   alt="eye"
                   src="/icons/trash.svg"
+                  className="max-2xs:hidden"
                 />
 
-                <p className="text-[13px]">
+                <p className="text-[13px] max-2xs:text-[12px]">
                   {isPending ? "Deleting..." : "Delete Selected Tags"}
                 </p>
               </button>
             </div>
           </div>
           <div className="mt-[20px] pb-[10px]">
-            <div className="px-[10px] font-[500] text-[12px] py-[10px] bg-table-header flex">
-              <div className="w-[3%] flex justify-center">
-                <button
-                  onClick={selectAll}
-                  className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
-                    list?.every((tag: any) => selectedId.includes(tag.id))
-                      ? "bg-[#0D1430]"
-                      : ""
-                  }`}
-                >
-                  <Image
-                    width={10}
-                    height={10}
-                    alt="checked"
-                    src="/icons/checked.svg"
-                  />
-                </button>
+            <div className="hidden max-sm:block">{renderMobileTable()}</div>
+
+            <div className="max-sm:hidden">
+              <div className="px-[10px] font-[500] text-[12px] py-[10px] bg-table-header flex ">
+                <div className="w-[3%] flex justify-center">
+                  <button
+                    onClick={selectAll}
+                    className={`border border-border rounded-[4px] cursor-pointer flex justify-center items-center w-[20px] h-[20px] ${
+                      list?.every((tag: any) => selectedId.includes(tag.id))
+                        ? "bg-[#0D1430]"
+                        : ""
+                    }`}
+                  >
+                    <Image
+                      width={10}
+                      height={10}
+                      alt="checked"
+                      src="/icons/checked.svg"
+                    />
+                  </button>
+                </div>
+                <p className="w-[10%] pr-[10px]">Tag Number</p>
+                <p className="w-[15%] pr-[10px]">Car Registered Name</p>
+                <p className="w-[15%] pr-[10px]">User Name</p>
+                <p className="w-[12%] pr-[10px]">Registration</p>
+                <p className="w-[10%] pr-[10px]">Car Make</p>
+                <p className="w-[10%] pr-[10px]">Car Model</p>
+                <p className="w-[13%] pr-[10px]">Category</p>
+                <p className="w-[12%] pr-[10px]">Address</p>
               </div>
-              <p className="w-[10%] pr-[10px]">Tag Number</p>
-              <p className="w-[15%] pr-[10px]">Car Registered Name</p>
-              <p className="w-[15%] pr-[10px]">User Name</p>
-              <p className="w-[12%] pr-[10px]">Registration</p>
-              <p className="w-[10%] pr-[10px]">Car Make</p>
-              <p className="w-[10%] pr-[10px]">Car Model</p>
-              <p className="w-[13%] pr-[10px]">Category</p>
-              <p className="w-[12%] pr-[10px]">Address</p>
+
+              {renderTable()}
             </div>
-            {renderTable()}
 
             <div className="px-4">
               <Pagination
